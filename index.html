@@ -1,151 +1,1767 @@
+
+Gemini
+New chat
+Library
+Images
+Scheduled
+Students
+
+More
+New notebook
+LPG Retail Accounting and Inventory Management
+The Architect of Silent Spaces
+The Unwritten Page
+All notebooks
+Magical New Year Adventure
+लड़कीबाजी के बरबादी
+Belgium-Nepal Bus History
+Saying Going Alone
+Degree Exemption Clarification
+Hong Kong Universities
+फूल र भमराको कविता
+Studio Portrait Composite
+Identifying Songs by Humming
+बहिनीसँग नेपाली कुराकानी
+सामान्य कुराकानी
+Friendly Greeting
+Starting Our Chat
+बहिनीसँगको कुराकानी
+बहिनीलाई सम्झाउने सल्लाह
+Unknown User Identity
+Friendly Greeting
+Clarification Needed
+स्नेक प्लांट माहिती
+Shuruat
+बहिनीको कुराकानी
+बहिनीसँग कुराकानी
+नेपाली क्याप्सन निष्कर्षण
+Taurus Birth Chart and Life Analysis
+Kathmandu Sun and Moon Times
+वासिङ मेसिन राख्ने ठाउँ छान्ने
+A Polite Greeting
+Conversation with Gemini
+Your single-file HTML browser game is ready
+
+HTML icon
+index
+ HTML 
+What's Inside index.html
+Cinematic Opening & HUD: Animated gift-box reveal with a skip option, full-viewport starfield/particle canvases, safe-area mobile layout, Web Audio API ambient music/SFX synthesizer, and a floating glassmorphism HUD.
+
+Celestial World Map & 11 Levels:
+
+Level 1: Catch the Falling Stars (10 stars)
+
+Level 2: The Floating Vineyard (12 monthly grapes into a golden plate)
+
+Level 3: Memory Island (6 Polaroid placeholder pairs)
+
+Level 4: The Rose Garden (8 blooming roses + bouquet)
+
+Level 5: Lantern Valley (local private wishes + 5 lantern colors)
+
+Level 6: The Mystery Castle (6 gifts, with Gift 6 gated until the 12 Grapes Ritual)
+
+Level 7: The Heart Bridge (3-second hold + accessible tap alternative)
+
+Level 8: Golden Clock Tower (interactive rotation + Nepal Asia/Kathmandu 2027 countdown)
+
+Level 9: The 12 Grapes Ritual (Dreamy & Midnight auto-reveal modes + all 12 monthly wishes)
+
+Level 10: The Secret 13th Golden Grape (5-star heart constellation)
+
+Final Level: The New Year Palace (gradual lines, collected relics, fireworks replay)
+
+Bonus Experiences & Keepsakes: Canvas Scratch to Reveal (8 cards), Shooting Star Wishes, Memory Constellation, Magical Love Jar (104 notes), Our 2026 Wrapped, 2027 Bucket List, 2027 Time Capsule (LocalStorage with explicit device notice), printable Love Letter, Inventory, Achievements, Easter eggs, and confirmation-guarded Reset.
+
+Personalisation: Edit GAME_CONFIG near the top of <script> to swap in real photographs, custom dates, or messages without touching the game engine.
+
+
+
+
+
+
+
+Gemini is AI and can make mistakes.
+
+Analyzing
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>A Magical New Year Adventure</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Cormorant+Garamond:ital@0;1&family=Great+Vibes&family=Poppins&display=swap" rel="stylesheet">
-<style>
-:root{--navy:#0B1026;--plum:#291742;--lav:#B89AE8;--pink:#F4B6CD;--gold:#E7B79A;--ivory:#FFF4E6;--wine:#792D50}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;min-height:100vh;background:radial-gradient(at 50% 0,#4a2466,var(--plum) 40%,var(--navy) 80%) fixed;color:var(--ivory);font:20px/1.5 'Cormorant Garamond',Georgia,serif;text-align:center;overflow-x:hidden}
-canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
-#app{max-width:640px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom))}
-h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:400;line-height:1.2;text-shadow:0 0 18px #b89ae899}
-button{font:15px Poppins,system-ui,sans-serif;color:var(--ivory);background:#ffffff14;border:1px solid var(--gold);border-radius:40px;padding:12px 22px;margin:5px;cursor:pointer;touch-action:manipulation}
-button:disabled{opacity:.4}button:focus-visible{outline:3px solid var(--pink)}
-.main{background:linear-gradient(var(--wine),#4d1d45);box-shadow:0 0 22px #f4b6cd55}
-.map{display:flex;flex-direction:column;gap:6px}.map button{width:78%;align-self:flex-start;animation:float 5s ease-in-out infinite}.map button:nth-child(even){align-self:flex-end;animation-delay:-2s}
-.field{position:relative;height:55vh;overflow:hidden}
-.orb{position:absolute;margin:0;padding:0;width:58px;height:58px;border:0;background:none;font-size:42px;color:#ffe3a3;text-shadow:0 0 18px gold}
-.grape{margin:0;width:58px;height:66px;border:0;padding:0;border-radius:50% 50% 50% 50%/45% 45% 55% 55%;background:radial-gradient(circle at 32% 26%,#eadcff,#8d55c4 25%,#4c1f75 65%,#220c3d);box-shadow:0 8px 14px #0008,0 0 16px #b89ae877;animation:float 4s ease-in-out infinite}
-.gold{background:radial-gradient(circle at 32% 26%,#fff,#ffe09a 25%,#c58b35 65%,#6e4413);box-shadow:0 0 50px gold}
-.plate{display:grid;grid-template-columns:repeat(4,58px);gap:12px;justify-content:center;width:330px;max-width:100%;margin:15px auto;padding:26px;border-radius:50%;border:5px double var(--gold);background:radial-gradient(#e7b79a44,#e7b79a11)}
-.months{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;font-size:15px}.months span{border:1px solid #fff4;border-radius:9px;padding:0 7px}.months .on{background:var(--gold);color:var(--navy)}
-.card{background:#ffffff14;border:1px solid var(--gold);border-radius:20px;padding:20px;margin:18px 0;animation:rise 1s both}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.cards button{margin:0;padding:6px;aspect-ratio:3/4;border-radius:8px;transition:transform .4s;overflow:hidden}
-.cards button.up{background:var(--ivory);color:var(--wine);transform:rotateY(360deg)}.cards img{width:100%;height:100%;object-fit:cover}
-.rose{width:74px;height:74px;margin:8px;font-size:34px;transition:.8s}.rose.on{background:radial-gradient(circle,#ffc4da 8%,var(--wine) 25%,#e0709c 40%,var(--wine) 58%,#c24d7c 70%,#792d5000 72%);border-color:transparent;transform:rotate(180deg) scale(1.15)}
-.hearts{display:flex;justify-content:space-between;font-size:70px;color:var(--pink);margin:30px 0}.hearts span{transition:transform 3s}.holding span:first-child{transform:translateX(calc(min(50vw,320px) - 70px))}.holding span:last-child{transform:translateX(calc(70px - min(50vw,320px)))}
-.letter{background:var(--ivory);color:#4d1d35;border:3px double #b8785f;border-radius:6px;padding:22px;text-align:left;animation:rise 2s both}
-.sign{font:34px 'Great Vibes',cursive}
-.line{animation:rise 1.5s both}
-svg{width:100%;max-width:400px;overflow:visible}
-@keyframes float{50%{transform:translateY(-9px)}}
-@keyframes rise{from{opacity:0;transform:translateY(25px)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1026" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>A Magical New Year Adventure — 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* 01. CSS variables */
+    :root {
+      --bg-navy: #0B1026;
+      --bg-purple: #291742;
+      --lavender: #B89AE8;
+      --soft-pink: #F4B6CD;
+      --gold: #E7B79A;
+      --gold-bright: #F7D7B5;
+      --ivory: #FFF4E6;
+      --rose-wine: #792D50;
+      --starlight: #F5F0FF;
+      --glass: rgba(17, 15, 42, 0.62);
+      --glass-border: rgba(231, 183, 154, 0.28);
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-romantic: 'Cormorant Garamond', Georgia, serif;
+      --font-script: 'Great Vibes', cursive;
+      --font-ui: 'Poppins', system-ui, -apple-system, sans-serif;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 02. Global styles */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: radial-gradient(circle at 50% 20%, #1d153d 0%, var(--bg-navy) 58%, #060814 100%);
+      color: var(--starlight); font-family: var(--font-ui);
+      touch-action: manipulation; user-select: none; -webkit-user-select: none;
+    }
+    button, input, textarea, select { font-family: inherit; color: inherit; }
+    button { background: none; border: none; cursor: pointer; }
+    button:focus-visible, [tabindex]:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 2px solid var(--gold-bright); outline-offset: 3px; border-radius: 8px;
+    }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+
+    /* Canvas layers */
+    #bg-canvas, #fx-canvas {
+      position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none;
+    }
+    #bg-canvas { z-index: 1; }
+    #fx-canvas { z-index: 95; }
+
+    /* Screen management */
+    .screen {
+      position: fixed; inset: 0; z-index: 10;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transform: scale(0.985) translateY(12px);
+      transition: opacity 0.65s var(--ease-lux), transform 0.65s var(--ease-lux), visibility 0.65s;
+      overflow-y: auto; overflow-x: hidden;
+      padding: calc(74px + var(--safe-top)) calc(18px + var(--safe-right)) calc(32px + var(--safe-bottom)) calc(18px + var(--safe-left));
+    }
+    .screen.active {
+      opacity: 1; visibility: visible; pointer-events: auto;
+      transform: scale(1) translateY(0);
+    }
+    .screen.no-hud-pad {
+      padding-top: calc(18px + var(--safe-top));
+    }
+
+    /* Glassmorphism & Buttons */
+    .glass-panel {
+      background: var(--glass);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 244, 230, 0.14);
+    }
+    .btn-gold {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 48px; padding: 12px 26px; border-radius: 999px;
+      background: linear-gradient(135deg, rgba(231,183,154,0.28), rgba(184,154,232,0.22));
+      border: 1px solid rgba(247,215,181,0.6);
+      color: var(--ivory); font-weight: 500; letter-spacing: 0.04em;
+      box-shadow: 0 0 28px rgba(231,183,154,0.22);
+      transition: transform 0.25s var(--ease-lux), box-shadow 0.25s var(--ease-lux), background 0.25s;
+    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 0 38px rgba(231,183,154,0.42); background: linear-gradient(135deg, rgba(231,183,154,0.42), rgba(244,182,205,0.28)); }
+    .btn-gold:active { transform: scale(0.97); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 10px 18px; border-radius: 999px;
+      border: 1px solid rgba(255,244,230,0.22); background: rgba(255,255,255,0.04);
+      color: var(--starlight); font-size: 0.9rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.1); border-color: var(--gold); }
+
+    /* Loading screen */
+    #loading-screen {
+      position: fixed; inset: 0; z-index: 200;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+      background: radial-gradient(circle at 50% 45%, #23143d 0%, var(--bg-navy) 70%);
+      transition: opacity 0.7s var(--ease-lux), visibility 0.7s;
+    }
+    #loading-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader-ring {
+      position: relative; width: 108px; height: 108px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .loader-ring::before {
+      content: ""; position: absolute; inset: 0; border-radius: 50%;
+      border: 2px solid transparent; border-top-color: var(--gold-bright); border-right-color: var(--soft-pink);
+      animation: spinSlow 2.4s linear infinite;
+    }
+    .loader-bar-wrap { width: min(280px, 76vw); height: 6px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; }
+    .loader-bar-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--lavender), var(--gold-bright), var(--soft-pink)); transition: width 0.3s ease; }
+
+    /* 03. Game interface (HUD & Music Player) */
+    #game-hud {
+      position: fixed; top: calc(10px + var(--safe-top)); left: calc(12px + var(--safe-left)); right: calc(12px + var(--safe-right));
+      z-index: 60; display: none; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 14px; border-radius: 999px;
+      background: rgba(13, 12, 34, 0.72); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(231, 183, 154, 0.28);
+    }
+    #game-hud.visible { display: flex; }
+    .hud-group { display: flex; align-items: center; gap: 8px; }
+    .hud-title-wrap { display: flex; flex-direction: column; line-height: 1.15; }
+    .hud-title { font-family: var(--font-display); font-size: 0.92rem; color: var(--ivory); white-space: nowrap; }
+    .hud-sub { font-size: 0.72rem; color: var(--gold); white-space: nowrap; }
+    .hud-center { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 130px; }
+    .hud-progress-track { width: 100%; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.14); overflow: hidden; }
+    .hud-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--soft-pink)); transition: width 0.5s var(--ease-lux); }
+    .hud-counters { display: flex; align-items: center; gap: 10px; font-size: 0.78rem; color: var(--ivory); }
+    .hud-counter { display: inline-flex; align-items: center; gap: 4px; }
+    .hud-btn {
+      width: 38px; height: 38px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(231,183,154,0.24);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .hud-btn:hover { background: rgba(231,183,154,0.2); transform: scale(1.06); }
+
+    /* Floating Music Player */
+    #music-widget {
+      position: fixed; bottom: calc(16px + var(--safe-bottom)); right: calc(16px + var(--safe-right));
+      z-index: 65; display: none; align-items: center; gap: 8px;
+      padding: 8px 12px; border-radius: 999px;
+      background: rgba(14, 12, 36, 0.78); backdrop-filter: blur(14px);
+      border: 1px solid rgba(231,183,154,0.3);
+    }
+    #music-widget.visible { display: flex; }
+    .eq-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 16px; width: 22px; }
+    .eq-bars span { width: 3px; height: 5px; border-radius: 2px; background: var(--gold-bright); transition: height 0.2s; }
+    .eq-bars.playing span:nth-child(1) { animation: eq 0.8s ease-in-out infinite; }
+    .eq-bars.playing span:nth-child(2) { animation: eq 0.6s ease-in-out 0.15s infinite; }
+    .eq-bars.playing span:nth-child(3) { animation: eq 0.9s ease-in-out 0.3s infinite; }
+    .eq-bars.playing span:nth-child(4) { animation: eq 0.7s ease-in-out 0.1s infinite; }
+    .music-vol { width: 64px; accent-color: var(--gold); cursor: pointer; }
+
+    /* 04. Welcome screen */
+    .welcome-inner {
+      min-height: calc(100dvh - 48px); display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center; gap: 20px;
+      max-width: 620px; margin: 0 auto;
+    }
+    .gift-box-wrap {
+      position: relative; width: 156px; height: 156px;
+      display: flex; align-items: center; justify-content: center;
+      animation: floatGentle 4.2s ease-in-out infinite;
+    }
+    .gift-box-wrap.opening .gift-lid { transform: translateY(-48px) rotate(-16deg); opacity: 0; }
+    .gift-box-wrap.opening .gift-aura { transform: scale(2.4); opacity: 0; }
+    .gift-aura {
+      position: absolute; inset: -14px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(247,215,181,0.45), rgba(244,182,205,0.12) 60%, transparent 72%);
+      transition: transform 1.1s var(--ease-lux), opacity 1.1s ease;
+    }
+    .gift-lid { transition: transform 0.9s var(--ease-lux), opacity 0.8s ease; transform-origin: center; }
+    .hero-script { font-family: var(--font-script); font-size: clamp(2.4rem, 7vw, 3.8rem); color: var(--soft-pink); text-shadow: 0 0 26px rgba(244,182,205,0.45); }
+    .hero-title { font-family: var(--font-display); font-size: clamp(1.9rem, 5vw, 3rem); color: var(--ivory); letter-spacing: 0.02em; }
+    .hero-copy { font-family: var(--font-romantic); font-size: clamp(1.15rem, 3vw, 1.45rem); line-height: 1.6; color: var(--starlight); }
+    .welcome-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 6px; }
+
+    /* 05. World map */
+    .map-container { max-width: 1080px; margin: 0 auto; }
+    .map-header { text-align: center; margin-bottom: 18px; }
+    .map-header h2 { font-family: var(--font-display); font-size: clamp(1.6rem, 4vw, 2.4rem); color: var(--ivory); }
+    .map-header p { font-family: var(--font-romantic); font-size: 1.15rem; color: var(--lavender); }
+    .map-stage {
+      position: relative; width: 100%; min-height: 620px; border-radius: 28px;
+      background: radial-gradient(circle at 50% 35%, rgba(184,154,232,0.14), rgba(11,16,38,0.82) 72%);
+      border: 1px solid rgba(231,183,154,0.25); overflow: hidden; padding: 24px;
+    }
+    .map-paths-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .island-grid {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;
+    }
+    .island-card {
+      position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px;
+      padding: 18px 14px; border-radius: 22px;
+      background: rgba(20, 16, 48, 0.72); border: 1px solid rgba(231,183,154,0.25);
+      animation: floatGentle 5.5s ease-in-out infinite;
+      transition: transform 0.3s var(--ease-lux), border-color 0.3s, box-shadow 0.3s;
+    }
+    .island-card:nth-child(2n) { animation-delay: -1.8s; }
+    .island-card:hover:not(.locked) { transform: translateY(-6px); border-color: var(--gold-bright); box-shadow: 0 14px 34px rgba(231,183,154,0.24); }
+    .island-card.locked { opacity: 0.58; }
+    .island-card.completed { border-color: rgba(247,215,181,0.75); box-shadow: 0 0 24px rgba(231,183,154,0.18); }
+    .island-badge { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); }
+    .island-name { font-family: var(--font-display); font-size: 1.05rem; color: var(--ivory); }
+    .island-status { font-size: 0.78rem; color: var(--soft-pink); }
+    .bonus-strip { margin-top: 22px; }
+    .bonus-strip h3 { font-family: var(--font-display); font-size: 1.25rem; color: var(--gold-bright); margin-bottom: 12px; text-align: center; }
+    .bonus-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+
+    /* Easter egg triggers */
+    .easter-egg {
+      position: fixed; z-index: 45; width: 34px; height: 34px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; opacity: 0.45;
+      transition: opacity 0.25s, transform 0.25s;
+    }
+    .easter-egg:hover { opacity: 1; transform: scale(1.2); }
+    #egg-moon { top: calc(68px + var(--safe-top)); right: calc(18px + var(--safe-right)); }
+    #egg-heart { bottom: calc(74px + var(--safe-bottom)); left: calc(16px + var(--safe-left)); }
+
+    /* 06. Level environments & 07. Mini-games */
+    .level-shell { max-width: 860px; margin: 0 auto; padding: 24px; }
+    .level-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .level-title { font-family: var(--font-display); font-size: clamp(1.45rem, 3.6vw, 2.1rem); color: var(--ivory); }
+    .level-hint { font-family: var(--font-romantic); font-size: 1.15rem; color: var(--lavender); margin-bottom: 16px; }
+    .play-arena {
+      position: relative; width: 100%; min-height: 360px; border-radius: 22px;
+      background: radial-gradient(circle at 50% 30%, rgba(121,45,80,0.28), rgba(10,13,34,0.88) 78%);
+      border: 1px solid rgba(231,183,154,0.24); overflow: hidden; padding: 18px;
+    }
+    .floating-target {
+      position: absolute; min-width: 54px; min-height: 54px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.2s ease; cursor: pointer;
+      filter: drop-shadow(0 0 12px rgba(247,215,181,0.55));
+    }
+    .floating-target:hover { transform: scale(1.14); }
+    .basket-meter {
+      margin-top: 14px; padding: 14px 18px; border-radius: 18px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(231,183,154,0.22);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .month-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .month-pill { padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; background: rgba(255,255,255,0.06); color: var(--lavender); }
+    .month-pill.lit { background: rgba(231,183,154,0.28); color: var(--ivory); box-shadow: 0 0 12px rgba(231,183,154,0.35); }
+
+    /* Memory cards */
+    .memory-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 12px; }
+    .polaroid { aspect-ratio: 3/4; perspective: 900px; cursor: pointer; }
+    .polaroid-inner {
+      position: relative; width: 100%; height: 100%; transform-style: preserve-3d;
+      transition: transform 0.65s var(--ease-lux);
+    }
+    .polaroid.flipped .polaroid-inner, .polaroid.matched .polaroid-inner { transform: rotateY(180deg); }
+    .polaroid-face {
+      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      border-radius: 14px; padding: 10px; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    }
+    .polaroid-back {
+      background: linear-gradient(145deg, #291742, #792D50);
+      border: 1.5px solid var(--gold); justify-content: center;
+    }
+    .polaroid-front {
+      transform: rotateY(180deg); background: var(--ivory); color: #2b1830;
+      border: 2px solid var(--gold); text-align: center;
+    }
+    .polaroid-front span { font-family: var(--font-romantic); font-size: 0.9rem; font-weight: 600; }
+
+    /* Rose garden */
+    .rose-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+    .rose-card {
+      padding: 16px 12px; border-radius: 18px; text-align: center;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(244,182,205,0.28);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .rose-card.bloomed { border-color: var(--gold-bright); background: rgba(121,45,80,0.28); }
+    .rose-msg { font-family: var(--font-romantic); font-style: italic; font-size: 1rem; color: var(--ivory); min-height: 44px; }
+
+    /* Ritual plate */
+    .ritual-plate {
+      position: relative; width: min(380px, 86vw); aspect-ratio: 1; margin: 16px auto;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 45%, rgba(231,183,154,0.24), rgba(121,45,80,0.18) 65%, rgba(11,16,38,0.85));
+      border: 2px solid var(--gold); box-shadow: 0 0 50px rgba(231,183,154,0.22);
+    }
+    .ritual-grape {
+      position: absolute; width: 48px; height: 48px; border-radius: 50%;
+      transform: translate(-50%, -50%);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.3s var(--ease-lux), opacity 0.4s;
+    }
+    .ritual-grape:hover:not(.used) { transform: translate(-50%, -50%) scale(1.18); }
+    .ritual-grape.used { opacity: 0.16; pointer-events: none; }
+
+    /* Scratch cards */
+    .scratch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+    .scratch-card { position: relative; height: 138px; border-radius: 16px; overflow: hidden; border: 1px solid var(--gold); }
+    .scratch-reward {
+      position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 12px; text-align: center; background: linear-gradient(135deg, #291742, #792D50);
+    }
+    .scratch-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+
+    /* Countdown */
+    .countdown-grid { display: grid; grid-template-columns: repeat(4, minmax(68px, 1fr)); gap: 12px; margin: 18px 0; }
+    .cd-box { padding: 16px 8px; border-radius: 16px; background: rgba(255,255,255,0.06); border: 1px solid rgba(231,183,154,0.3); text-align: center; }
+    .cd-num { font-family: var(--font-display); font-size: clamp(1.7rem, 5vw, 2.6rem); color: var(--gold-bright); }
+    .cd-lbl { font-size: 0.78rem; color: var(--lavender); text-transform: uppercase; letter-spacing: 0.08em; }
+
+    /* 08. Inventory & 09. Achievements */
+    .inv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+    .inv-item { padding: 16px; border-radius: 18px; background: rgba(255,255,255,0.05); border: 1px solid rgba(231,183,154,0.22); text-align: center; }
+    .inv-item.locked { opacity: 0.45; }
+
+    /* 10. Modal dialogs & Love Letter */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 120;
+      display: none; align-items: center; justify-content: center; padding: 18px;
+      background: rgba(4, 6, 18, 0.78); backdrop-filter: blur(10px);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { width: min(560px, 100%); max-height: 86dvh; overflow-y: auto; padding: 24px; position: relative; }
+    .parchment {
+      background: linear-gradient(160deg, #fff6ea, #f5e2cb); color: #361c2c;
+      border: 2px solid var(--gold); border-radius: 18px; padding: 28px 24px;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.55);
+    }
+    .parchment h3 { font-family: var(--font-script); font-size: 2.3rem; color: var(--rose-wine); margin-bottom: 12px; }
+    .parchment p { font-family: var(--font-romantic); font-size: 1.2rem; line-height: 1.72; margin-bottom: 12px; }
+    .parchment .sig { font-family: var(--font-script); font-size: 2rem; color: var(--rose-wine); text-align: right; }
+
+    /* Toast */
+    #toast-container {
+      position: fixed; top: calc(68px + var(--safe-top)); left: 50%; transform: translateX(-50%);
+      z-index: 150; display: flex; flex-direction: column; gap: 8px; pointer-events: none; width: min(420px, 92vw);
+    }
+    .toast {
+      padding: 12px 18px; border-radius: 16px; text-align: center;
+      background: rgba(24, 15, 48, 0.92); border: 1px solid var(--gold-bright);
+      color: var(--ivory); font-size: 0.9rem; box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+      animation: toastIn 0.4s var(--ease-lux);
+    }
+
+    /* 11. Animations */
+    @keyframes floatGentle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+    @keyframes eq { 0%, 100% { height: 4px; } 50% { height: 16px; } }
+    @keyframes toastIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* 12. Mobile responsiveness */
+    @media (max-width: 680px) {
+      .hud-center { display: none; }
+      .music-vol { display: none; }
+      .level-shell { padding: 16px; }
+    }
+
+    /* 13. Accessibility & Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+    body.reduced-motion *, body.reduced-motion *::before, body.reduced-motion *::after {
+      animation: none !important; transition-duration: 0.05s !important;
+    }
+
+    /* 14. Final celebration */
+    .finale-lines p {
+      font-family: var(--font-romantic); font-size: clamp(1.25rem, 3.5vw, 1.7rem);
+      color: var(--ivory); opacity: 0; transform: translateY(10px);
+      transition: opacity 0.8s var(--ease-lux), transform 0.8s var(--ease-lux);
+      margin: 6px 0;
+    }
+    .finale-lines p.show { opacity: 1; transform: translateY(0); }
+    @media print {
+      body > *:not(#modal-backdrop) { display: none !important; }
+      .parchment { box-shadow: none; border: 1px solid #888; }
+    }
+  </style>
 </head>
 <body>
-<canvas id="fx"></canvas>
-<main id="app" aria-live="polite"></main>
-<script>
-/* Personalise here */
-const C={name:"Kat",sender:"Your Love",countdown:"2027-01-01T00:00:00+05:45",
-/* Put six photo file names or links here, e.g. "first.jpg" */
-photos:["","","","","",""],
-memories:["Our first picture","Our favourite date","Our funniest moment","Our favourite adventure","A little moment that meant everything","Our favourite memory of 2026"],
-roses:["You are beautiful.","You are appreciated.","You are precious to me.","You deserve happiness.","You are my favourite person.","You make ordinary days special.","You deserve all the beautiful things in life.","You are deeply loved."],
-wishes:[
-["January","A New Beginning","May this year begin with happiness, beautiful moments and countless reasons to smile."],
-["February","Love","May our love continue to grow stronger, deeper and more beautiful with every passing day."],
-["March","Growth","May we grow together, support each other's dreams and become better versions of ourselves."],
-["April","Happiness","May your beautiful smile never fade, and may I always have a reason to make you laugh."],
-["May","Adventure","May we explore new places, discover new things and create unforgettable memories together."],
-["June","Togetherness","May we always find comfort in each other, no matter how busy life becomes."],
-["July","Comfort","May I always be someone you can turn to, on your happiest days and your hardest ones."],
-["August","Dreams","May every dream you carry in your heart come closer to becoming a reality."],
-["September","Gratitude","May we never forget to appreciate the little things and the love we share."],
-["October","Celebration","May this month remind you how special, precious and deeply loved you are."],
-["November","Peace","May your heart always find peace, and may our love feel like home."],
-["December","Another Year Together","May we reach the end of 2027 with more memories, stronger love and another beautiful year to look forward to."]],
-letter:`My Dearest Kat,
+  <!-- Loading screen -->
+  <div id="loading-screen" role="status" aria-live="polite">
+    <div class="loader-ring">
+      <svg width="54" height="54" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M32 56 C32 56 8 40 8 22 C8 13 15 8 22 8 C27 8 30 11 32 15 C34 11 37 8 42 8 C49 8 56 13 56 22 C56 40 32 56 32 56 Z" fill="#F4B6CD" stroke="#E7B79A" stroke-width="2.5"/>
+      </svg>
+    </div>
+    <p id="loader-text" style="font-family:var(--font-romantic);font-size:1.3rem;color:var(--ivory);">Preparing your magical adventure...</p>
+    <div class="loader-bar-wrap"><div id="loader-bar" class="loader-bar-fill"></div></div>
+  </div>
 
-As another year comes to an end, I find myself thinking about all the moments that made this year special. And somehow, in so many of those moments, there is you.
+  <!-- Background & FX Canvases -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
 
-Thank you for being my happiness, my comfort, my favourite conversation and one of the most beautiful parts of my life.
+  <!-- Game HUD -->
+  <header id="game-hud" aria-label="Game HUD">
+    <div class="hud-group">
+      <button id="hud-map-btn" class="hud-btn" title="World Map" aria-label="Return to World Map">🗺️</button>
+      <div class="hud-title-wrap">
+        <span id="hud-game-title" class="hud-title">A Magical New Year Adventure</span>
+        <span id="hud-level-label" class="hud-sub">World Map</span>
+      </div>
+    </div>
+    <div class="hud-center">
+      <div class="hud-counters">
+        <span class="hud-counter" title="Magical Stars">✦ <strong id="hud-stars">0</strong></span>
+        <span class="hud-counter" title="Grapes Collected">🍇 <strong id="hud-grapes">0</strong>/12</span>
+        <span class="hud-counter" title="Gifts Unlocked">🎁 <strong id="hud-gifts">0</strong>/6</span>
+      </div>
+      <div class="hud-progress-track"><div id="hud-progress-fill" class="hud-progress-fill"></div></div>
+    </div>
+    <div class="hud-group">
+      <button id="hud-inv-btn" class="hud-btn" title="Inventory" aria-label="Open Inventory">🎒</button>
+      <button id="hud-ach-btn" class="hud-btn" title="Achievements" aria-label="Open Achievements">🏆</button>
+      <button id="hud-menu-btn" class="hud-btn" title="Game Menu" aria-label="Open Game Menu">☰</button>
+    </div>
+  </header>
 
-Thank you for the little moments, the laughter, the conversations, the memories and everything we have shared.
+  <!-- Floating Music Player -->
+  <aside id="music-widget" aria-label="Music controls">
+    <div id="eq-bars" class="eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <button id="music-toggle-btn" class="hud-btn" style="width:32px;height:32px;" aria-label="Play or pause music">▶</button>
+    <input id="music-volume" class="music-vol" type="range" min="0" max="1" step="0.05" value="0.45" aria-label="Music volume" />
+    <button id="sfx-toggle-btn" class="hud-btn" style="width:32px;height:32px;" title="Sound Effects" aria-label="Toggle sound effects">🔊</button>
+  </aside>
 
-I know that life won't always be perfect, but I hope we continue to understand each other, support each other and grow together.
+  <!-- Toast notifications -->
+  <div id="toast-container" aria-live="polite"></div>
 
-As we step into 2027, I wish you happiness, success, peace, good health and everything your beautiful heart desires.
+  <!-- Welcome screen -->
+  <section id="screen-welcome" class="screen no-hud-pad active" aria-label="Welcome">
+    <div class="welcome-inner">
+      <div id="gift-box" class="gift-box-wrap" aria-hidden="true">
+        <div class="gift-aura"></div>
+        <svg width="136" height="136" viewBox="0 0 140 140">
+          <g class="gift-lid">
+            <rect x="18" y="34" width="104" height="24" rx="7" fill="#792D50" stroke="#E7B79A" stroke-width="2.5"/>
+            <rect x="62" y="34" width="16" height="24" fill="#E7B79A"/>
+            <path d="M70 34 C50 10, 26 16, 36 34 C46 38, 62 34, 70 34 Z" fill="#F7D7B5"/>
+            <path d="M70 34 C90 10, 114 16, 104 34 C94 38, 78 34, 70 34 Z" fill="#F7D7B5"/>
+          </g>
+          <rect x="26" y="58" width="88" height="66" rx="10" fill="#291742" stroke="#E7B79A" stroke-width="2.5"/>
+          <rect x="62" y="58" width="16" height="66" fill="#E7B79A"/>
+          <circle cx="70" cy="91" r="9" fill="#FFF4E6"/>
+        </svg>
+      </div>
+      <p class="hero-script">Hey, beautiful...</p>
+      <h1 id="welcome-title" class="hero-title">A Magical New Year Adventure</h1>
+      <p id="welcome-subtitle" class="hero-copy">A little adventure through 2027, made just for you.<br/>I made a little world for you. Somewhere inside it are 12 magical grapes, beautiful wishes, hidden surprises and one final secret. Are you ready to begin?</p>
+      <div class="welcome-actions">
+        <button id="start-adventure-btn" class="btn-gold">Open Your Adventure</button>
+        <button id="skip-intro-btn" class="btn-ghost">Skip Intro to Map</button>
+      </div>
+    </div>
+  </section>
 
-I hope this year brings us more adventures, more photographs, more laughter and more unforgettable moments together.
+  <!-- World map -->
+  <section id="screen-map" class="screen" aria-label="Magical World Map">
+    <button id="egg-moon" class="easter-egg" title="Glowing Moon" aria-label="Secret Moon">🌙</button>
+    <button id="egg-heart" class="easter-egg" title="Hidden Heart" aria-label="Secret Heart">💗</button>
+    <div class="map-container">
+      <div class="map-header">
+        <h2>Celestial World Map</h2>
+        <p id="map-subtitle">Follow the golden constellation across 2027 — no timers, no limits, just magic.</p>
+      </div>
+      <div class="map-stage">
+        <svg class="map-paths-svg" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M90 120 Q 320 90 500 180 T 910 150 T 760 360 T 320 420 T 880 510" fill="none" stroke="rgba(231,183,154,0.35)" stroke-width="3" stroke-dasharray="8 10"/>
+        </svg>
+        <div id="island-grid" class="island-grid"></div>
+      </div>
 
-And wherever life takes us, I hope we continue creating beautiful memories along the way.
+      <div class="bonus-strip glass-panel" style="padding:20px;">
+        <h3>Bonus Experiences &amp; Keepsakes</h3>
+        <div class="bonus-grid">
+          <button class="btn-ghost" data-open-bonus="scratch">✨ Scratch to Reveal (8)</button>
+          <button class="btn-ghost" data-open-bonus="shooting">🌠 Shooting Star Wishes</button>
+          <button class="btn-ghost" data-open-bonus="constellation">🌌 Memory Constellation</button>
+          <button class="btn-ghost" data-open-bonus="lovejar">🫙 Magical Love Jar (100+)</button>
+          <button class="btn-ghost" data-open-bonus="wrapped">🎬 Our 2026 Wrapped</button>
+          <button class="btn-ghost" data-open-bonus="bucket">📝 2027 Bucket List</button>
+          <button class="btn-ghost" data-open-bonus="capsule">⏳ 2027 Time Capsule</button>
+          <button class="btn-ghost" data-open-bonus="countdown">🕰️ Nepal 2027 Countdown</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
-Happy New Year, my love.
+  <!-- Game level container -->
+  <section id="screen-level" class="screen" aria-label="Active Level">
+    <div id="level-shell" class="level-shell glass-panel"></div>
+  </section>
 
-Here's to another beautiful chapter of us.
+  <!-- Inventory screen -->
+  <section id="screen-inventory" class="screen" aria-label="Magical Inventory">
+    <div class="level-shell glass-panel">
+      <div class="level-top">
+        <h2 class="level-title">Magical Inventory</h2>
+        <button class="btn-ghost" data-go-map>Back to Map</button>
+      </div>
+      <p class="level-hint">Tap any collected treasure to revisit its memory and message.</p>
+      <div id="inventory-grid" class="inv-grid"></div>
+    </div>
+  </section>
 
-Forever yours, ❤️`};
+  <!-- Achievements screen -->
+  <section id="screen-achievements" class="screen" aria-label="Achievements">
+    <div class="level-shell glass-panel">
+      <div class="level-top">
+        <h2 class="level-title">Achievements</h2>
+        <button class="btn-ghost" data-go-map>Back to Map</button>
+      </div>
+      <div id="achievements-grid" class="inv-grid"></div>
+    </div>
+  </section>
 
-const $=s=>document.querySelector(s),app=$('#app');
-let S={done:0,grapes:[]},timers=[],ac,music;
-try{S={...S,...JSON.parse(localStorage.getItem('kat2027'))}}catch(e){}
-const save=()=>{try{localStorage.setItem('kat2027',JSON.stringify(S))}catch(e){}};
-const later=(f,t)=>timers.push(setTimeout(f,t));
+  <!-- Final celebration screen -->
+  <section id="screen-finale" class="screen" aria-label="New Year Palace">
+    <div class="level-shell glass-panel" style="text-align:center;">
+      <p class="hero-script" style="font-size:2.8rem;">The New Year Palace</p>
+      <div id="finale-lines" class="finale-lines" style="margin:18px 0;"></div>
+      <h2 id="finale-headline" class="hero-title" style="margin:14px 0;">Happy New Year 2027, Kat. Here's to Us. I Love You.</h2>
+      <div id="finale-relics" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0;"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px;">
+        <button id="finale-fireworks-btn" class="btn-gold">🎆 Celebrate Again</button>
+        <button id="finale-letter-btn" class="btn-ghost">💌 Read My Love Letter</button>
+        <button id="finale-ritual-btn" class="btn-ghost">🍇 Revisit the 12 Grapes</button>
+        <button id="finale-inv-btn" class="btn-ghost">🎒 View My Collection</button>
+        <button id="finale-replay-btn" class="btn-ghost">↺ Replay the Adventure</button>
+      </div>
+    </div>
+  </section>
 
-function tone(f=660,d=.5,v=.08){try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start();o.stop(t+d)}catch(e){}}
-function toggleMusic(){if(music){clearInterval(music);music=0;return}let i=0;const n=[262,330,392,494,440,349,330,294];music=setInterval(()=>tone(n[i++%8],1.8,.04),650)}
+  <!-- Modal dialog -->
+  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="modal-card" class="modal-card glass-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+        <h3 id="modal-title" style="font-family:var(--font-display);font-size:1.35rem;color:var(--ivory);"></h3>
+        <button id="modal-close" class="hud-btn" aria-label="Close modal">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
 
-/* sky and sparkles */
-const cv=$('#fx'),x=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let P=[],stars=[];
-function size(){cv.width=innerWidth;cv.height=innerHeight;stars=Array.from({length:90},()=>[Math.random()*innerWidth,Math.random()*innerHeight,Math.random()*1.6])}
-addEventListener('resize',size);size();
-function burst(a=innerWidth/2,b=innerHeight/2,n=30){if(calm)return;const h=[330,40,265][Math.random()*3|0];while(n--){const r=Math.random()*6.3,s=Math.random()*4+1;P.push({a,b,u:Math.cos(r)*s,v:Math.sin(r)*s,l:70,h})}}
-function draw(t){x.clearRect(0,0,cv.width,cv.height);stars.forEach(([a,b,r],i)=>{x.fillStyle=`rgba(255,244,230,${calm?.5:.35+.35*Math.sin(t/700+i)})`;x.fillRect(a,b,r,r)});P=P.filter(p=>p.l-->0);P.forEach(p=>{p.a+=p.u;p.b+=p.v;p.v+=.04;x.fillStyle=`hsla(${p.h},90%,75%,${p.l/70})`;x.fillRect(p.a,p.b,3,3)});requestAnimationFrame(draw)}
-requestAnimationFrame(draw);
+  <script>
+    /* 01. Personalisation configuration */
+    const GAME_CONFIG = {
+      recipientName: "Kat",
+      senderName: "Your Love",
+      year: 2027,
+      timezone: "Asia/Kathmandu",
+      countdownDate: "2027-01-01T00:00:00+05:45",
+      gameTitle: "A Magical New Year Adventure",
+      subtitle: "A little adventure through 2027, made just for you.",
+      welcomeMessage: "Hey, beautiful... I made a little world for you. Somewhere inside it are 12 magical grapes, beautiful wishes, hidden surprises and one final secret. Are you ready to begin?",
+      finalMessage: "Happy New Year 2027, Kat. Here's to Us. I Love You.",
+      relationshipStartDate: "",
+      settings: {
+        enableMusic: true,
+        enableSoundEffects: true,
+        enableFireworks: true,
+        enableParticles: true,
+        enableAnimations: true,
+        enableSecretEnding: true
+      },
+      monthlyWishes: [
+        { month: "January", title: "A New Beginning", wish: "May this year begin with happiness, beautiful moments and countless reasons to smile." },
+        { month: "February", title: "Love", wish: "May our love continue to grow stronger, deeper and more beautiful with every passing day." },
+        { month: "March", title: "Growth", wish: "May we grow together, support each other's dreams and become better versions of ourselves." },
+        { month: "April", title: "Happiness", wish: "May your beautiful smile never fade, and may I always have a reason to make you laugh." },
+        { month: "May", title: "Adventure", wish: "May we explore new places, discover new things and create unforgettable memories together." },
+        { month: "June", title: "Togetherness", wish: "May we always find comfort in each other, no matter how busy life becomes." },
+        { month: "July", title: "Comfort", wish: "May I always be someone you can turn to, on your happiest days and your hardest ones." },
+        { month: "August", title: "Dreams", wish: "May every dream you carry in your heart come closer to becoming a reality." },
+        { month: "September", title: "Gratitude", wish: "May we never forget to appreciate the little things and the love we share." },
+        { month: "October", title: "Celebration", wish: "May this month remind you how special, precious and deeply loved you are." },
+        { month: "November", title: "Peace", wish: "May your heart always find peace, and may our love feel like home." },
+        { month: "December", title: "Another Year Together", wish: "May we reach the end of 2027 with more memories, stronger love and another beautiful year to look forward to." }
+      ],
+      memories: [
+        { slot: "Our first picture", caption: "Placeholder — add your first photo memory" },
+        { slot: "Our favourite date", caption: "Placeholder — add your favourite date photo" },
+        { slot: "Our funniest moment", caption: "Placeholder — add your funniest moment photo" },
+        { slot: "Our favourite adventure", caption: "Placeholder — add your favourite adventure photo" },
+        { slot: "A little moment that meant everything", caption: "Placeholder — add a quiet meaningful moment" },
+        { slot: "Our favourite memory of 2026", caption: "Placeholder — add your top 2026 memory" }
+      ],
+      giftMessages: [
+        { id: 1, title: "A Virtual Hug", color: "#F4B6CD", msg: "A warm hug for every moment you need one." },
+        { id: 2, title: "A Promise", color: "#B89AE8", msg: "I promise to keep listening, understanding and supporting you as we grow together." },
+        { id: 3, title: "A Favourite Memory", color: "#E7B79A", msg: "Placeholder photo frame — swap in your favourite memory together with a romantic caption." },
+        { id: 4, title: "A Virtual Kiss", color: "#792D50", msg: "A playful burst of glowing hearts sent straight to you." },
+        { id: 5, title: "A New Year Wish", color: "#F7D7B5", msg: "May 2027 bring you steady joy, bold dreams, and every success you deserve." },
+        { id: 6, title: "The Secret Gift", color: "#FFF4E6", msg: "Unlocked after the 12 Grapes Ritual: my heart is yours in every chapter ahead." }
+      ],
+      roseMessages: [
+        "You are beautiful.",
+        "You are appreciated.",
+        "You are precious to me.",
+        "You deserve happiness.",
+        "You are my favourite person.",
+        "You make ordinary days special.",
+        "You deserve all the beautiful things in life.",
+        "You are deeply loved."
+      ],
+      scratchRewards: [
+        "One movie date.", "One long hug.", "One surprise date.", "One handwritten letter.",
+        "One favourite food treat.", "One adventure of your choice.", "One day dedicated to you.", "One unlimited compliment pass."
+      ],
+      loveNotes: (() => {
+        const base = [
+          "I hope today gives you a reason to smile.",
+          "I'm grateful for every moment we share.",
+          "You make my world a little brighter.",
+          "I hope this year brings you everything you deserve.",
+          "No matter how busy life gets, I hope we always make time for each other.",
+          "Thank you for being part of my story."
+        ];
+        const extras = [
+          "Your laugh is still my favourite sound.",
+          "Even quiet evenings feel golden with you in mind.",
+          "May 2027 treat your heart gently.",
+          "I admire your kindness more than words can hold.",
+          "Here is a pocket full of calm for your busiest day."
+        ];
+        const list = [];
+        for (let i = 0; i < 104; i++) {
+          list.push(i < base.length ? base[i] : `${extras[i % extras.length]} (Note #${i + 1})`);
+        }
+        return list;
+      })(),
+      achievements: [
+        { id: "star_collector", name: "Star Collector", desc: "Collect 10 magical stars." },
+        { id: "vineyard_explorer", name: "Vineyard Explorer", desc: "Collect all 12 grapes." },
+        { id: "memory_keeper", name: "Memory Keeper", desc: "Complete the memory matching game." },
+        { id: "rose_collector", name: "Rose Collector", desc: "Bloom all eight roses." },
+        { id: "wish_maker", name: "Wish Maker", desc: "Release a wish lantern." },
+        { id: "mystery_unlocked", name: "Mystery Unlocked", desc: "Open the mystery gifts." },
+        { id: "heart_connector", name: "Heart Connector", desc: "Complete the Heart Bridge." },
+        { id: "midnight_keeper", name: "Midnight Keeper", desc: "Activate the Golden Clock." },
+        { id: "twelve_wishes", name: "Twelve Wishes", desc: "Complete the 12 Grapes Ritual." },
+        { id: "golden_wish", name: "Golden Wish", desc: "Unlock the secret 13th grape." },
+        { id: "adventurer", name: "New Year Adventurer", desc: "Complete the entire adventure." }
+      ],
+      inventoryCatalog: [
+        { id: "stars", name: "Magical Stars", source: "The Starry Sky", desc: "Ten glowing stars gathered from the midnight sky." },
+        { id: "grapes", name: "Purple Grapes", source: "The Floating Vineyard", desc: "Twelve monthly grapes ready for the ritual." },
+        { id: "memory_crystal", name: "Memory Crystal", source: "Memory Island", desc: "A keepsake crystal holding six shared moments." },
+        { id: "golden_rose", name: "Golden Rose", source: "The Rose Garden", desc: "A blooming bouquet of eight affirmations." },
+        { id: "wish_lantern", name: "Wish Lantern", source: "Lantern Valley", desc: "Lanterns carried upward into the night breeze." },
+        { id: "mystery_gifts", name: "Mystery Gifts", source: "The Mystery Castle", desc: "Romantic surprises unlocked inside the castle." },
+        { id: "heart_crystal", name: "Heart Crystal", source: "The Heart Bridge", desc: "Proof that distance cannot dim connection." },
+        { id: "golden_clock", name: "Golden Clock", source: "Golden Clock Tower", desc: "Chiming softly toward midnight." },
+        { id: "golden_heart", name: "Golden Heart", source: "Secret 13th Grape", desc: "The heart constellation wish: You." },
+        { id: "scratch_rewards", name: "Scratch Card Rewards", source: "Bonus Scratch Game", desc: "Date vouchers and sweet treats." }
+      ],
+      bucketList: [
+        "Watch a sunrise together.", "Watch a sunset together.", "Go on a long drive.", "Visit somewhere new.",
+        "Have a romantic picnic.", "Take more pictures together.", "Try a new restaurant.", "Celebrate our little achievements.",
+        "Have a movie night.", "Cook something together.", "Go on a spontaneous adventure.", "Make a memory book.",
+        "Have a date without our phones.", "Visit a beautiful hill station.", "Celebrate another New Year together."
+      ],
+      secretMessages: {
+        moon: "No matter where we are, we're under the same sky.",
+        heart: "You found my hidden heart.",
+        key: "Golden Key Secret: Every road that leads back to you is my favourite route."
+      },
+      loveLetter: {
+        greeting: "My Dearest Kat,",
+        paragraphs: [
+          "As another year comes to an end, I find myself thinking about all the moments that made this year special. And somehow, in so many of those moments, there is you.",
+          "Thank you for being my happiness, my comfort, my favourite conversation and one of the most beautiful parts of my life.",
+          "Thank you for the little moments, the laughter, the conversations, the memories and everything we have shared.",
+          "I know that life won't always be perfect, but I hope we continue to understand each other, support each other and grow together.",
+          "As we step into 2027, I wish you happiness, success, peace, good health and everything your beautiful heart desires.",
+          "I hope this year brings us more adventures, more photographs, more laughter and more unforgettable moments together.",
+          "And wherever life takes us, I hope we continue creating beautiful memories along the way.",
+          "Happy New Year, my love. Here's to another beautiful chapter of us."
+        ],
+        signature: "Forever yours, ❤❤❤❤"
+      }
+    };
 
-/* screens */
-function show(title,sub,body='',back=true){timers.forEach(clearTimeout);timers=[];app.innerHTML=(back?'<button id="home">World map</button>':'')+`<h1>${title}</h1><p>${sub}</p>${body}`;if(back)$('#home').onclick=map;scrollTo(0,0)}
-function btn(label,f,where=app){const b=document.createElement('button');b.className='main';b.textContent=label;b.onclick=f;where.append(b);return b}
-function win(i,msg){S.done=Math.max(S.done,i+1);save();burst();tone(880,1);const d=document.createElement('div');d.className='card';d.innerHTML=`<h2>${msg}</h2>`;app.append(d);btn(i<6?'Continue the adventure':'Enter the palace',()=>levels[i+1][1](),d);d.scrollIntoView({behavior:'smooth'})}
+    const LEVELS = [
+      { id: 1, name: "The Starry Sky", short: "Level 1", unlockAfter: 0 },
+      { id: 2, name: "The Floating Vineyard", short: "Level 2", unlockAfter: 1 },
+      { id: 3, name: "Memory Island", short: "Level 3", unlockAfter: 2 },
+      { id: 4, name: "The Rose Garden", short: "Level 4", unlockAfter: 3 },
+      { id: 5, name: "Lantern Valley", short: "Level 5", unlockAfter: 4 },
+      { id: 6, name: "The Mystery Castle", short: "Level 6", unlockAfter: 5 },
+      { id: 7, name: "The Heart Bridge", short: "Level 7", unlockAfter: 6 },
+      { id: 8, name: "Golden Clock Tower", short: "Level 8", unlockAfter: 7 },
+      { id: 9, name: "The 12 Grapes Ritual", short: "Level 9", unlockAfter: 2 },
+      { id: 10, name: "The Secret Galaxy", short: "Level 10", unlockAfter: 9 },
+      { id: 11, name: "The New Year Palace", short: "Finale", unlockAfter: 10 }
+    ];
 
-function intro(){show(`Hey, beautiful...`,`I made a little world for you.<br>Somewhere inside it are 12 magical grapes, beautiful wishes and one final secret.<br>Are you ready to begin?`,`<div style="font-size:110px;animation:float 4s infinite">🎁</div>`,false);
-btn(S.done?'Continue your adventure ✨':'Start your adventure ✨',()=>{toggleMusic();burst(innerWidth/2,innerHeight/2,150);later(map,900)})}
+    /* 02. Game state & 03. LocalStorage system */
+    const STORAGE_KEY = "magical_new_year_2027_kat_v1";
+    const defaultState = () => ({
+      currentLevel: 1,
+      completedLevels: [],
+      starsCollected: 0,
+      grapesCollected: 0,
+      vineyardMonths: [],
+      completedWishes: [],
+      openedGifts: [],
+      bloomedRoses: [],
+      lanternsReleased: 0,
+      heartBridgeDone: false,
+      clockDone: false,
+      inventory: [],
+      achievements: [],
+      secretsFound: [],
+      secretGrapeUnlocked: false,
+      finalEndingUnlocked: false,
+      secretEndingUnlocked: false,
+      scratchRevealed: [],
+      personalWishes: [],
+      bucketList: GAME_CONFIG.bucketList.map((text, i) => ({ id: i, text, done: false })),
+      timeCapsule: null,
+      loveJarIndex: -1,
+      musicEnabled: GAME_CONFIG.settings.enableMusic,
+      soundEnabled: GAME_CONFIG.settings.enableSoundEffects,
+      volume: 0.45,
+      animationsEnabled: GAME_CONFIG.settings.enableAnimations,
+      reducedMotion: false
+    });
 
-function countdown(){const e=$('#cd');if(!e)return;let s=Math.floor((new Date(C.countdown)-Date.now())/1000);e.textContent=s>0?`2027 arrives in ${s/86400|0}d ${s/3600%24|0}h ${s/60%60|0}m ${s%60}s (Nepal time)`:`It's officially 2027! Happy New Year, my love.`}
-setInterval(countdown,1000);
+    let gameState = defaultState();
 
-function map(){show('A Magical New Year Adventure','A little adventure through 2027, made just for you.','<p id="cd"></p><div class="map"></div>',false);countdown();
-levels.forEach(([n,f],i)=>{const b=btn(`${i<S.done?'★':i>S.done?'🔒':'✦'} ${i==6&&S.done<6?'A hidden secret':n}`,f,$('.map'));b.disabled=i>S.done});
-btn('Music on or off',toggleMusic);if(S.done>5)btn('Read my love letter',letter);
-btn('Start again',()=>{if(confirm('Erase all progress and start again?')){S={done:0,grapes:[]};save();intro()}})}
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        gameState = { ...defaultState(), ...parsed };
+      } catch (_) {
+        // Gracefully fall back to in-memory state
+      }
+    }
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(gameState)); } catch (_) {}
+    }
 
-function orbs(n,cls,text,onHit){const f=$('.field');for(let i=0;i<n;i++){const b=document.createElement('button');b.className=cls;b.textContent=text;b.setAttribute('aria-label','Collect');const place=()=>{b.style.left=Math.random()*82+'%';b.style.top=Math.random()*82+'%'};b.style.position='absolute';b.style.transition='left 3s,top 3s';place();const drift=()=>{if(b.isConnected){place();later(drift,3200)}};later(drift,500+i*200);b.onclick=()=>{const r=b.getBoundingClientRect();burst(r.x+29,r.y+29);tone(500+Math.random()*500);b.remove();onHit()};f.append(b)}}
+    /* 04. Audio system (Web Audio API gentle synth) */
+    const AudioEngine = (() => {
+      let ctx = null, musicTimer = null, isPlaying = false;
+      function ensureCtx() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+        return ctx;
+      }
+      function playTone(freq, duration = 0.35, type = "sine", gainVal = 0.08) {
+        if (!gameState.soundEnabled) return;
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime;
+        const osc = c.createOscillator();
+        const g = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.exponentialRampToValueAtTime(gainVal * Math.max(0.15, gameState.volume), now + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(g); g.connect(c.destination);
+        osc.start(now); osc.stop(now + duration + 0.05);
+      }
+      function sfx(kind) {
+        const map = {
+          star: [880, 1174, 1568],
+          grape: [523, 659, 784],
+          gift: [440, 554, 659, 880],
+          bloom: [392, 523, 659],
+          chime: [587, 880, 1174],
+          achievement: [523, 659, 784, 1046]
+        };
+        const notes = map[kind] || [660];
+        notes.forEach((n, idx) => setTimeout(() => playTone(n, 0.45, "triangle", 0.06), idx * 80));
+      }
+      function startMusic() {
+        if (!gameState.musicEnabled || isPlaying) return;
+        ensureCtx();
+        isPlaying = true;
+        const notes = [261.63, 329.63, 392.0, 493.88, 440.0, 392.0, 329.63, 349.23];
+        let step = 0;
+        const tick = () => {
+          if (!isPlaying || !gameState.musicEnabled || document.hidden) return;
+          playTone(notes[step % notes.length], 1.4, "sine", 0.035);
+          step++;
+        };
+        tick();
+        musicTimer = setInterval(tick, 1300);
+        syncMusicUI();
+      }
+      function stopMusic() {
+        isPlaying = false;
+        if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+        syncMusicUI();
+      }
+      function toggleMusic() {
+        if (isPlaying) { gameState.musicEnabled = false; stopMusic(); }
+        else { gameState.musicEnabled = true; startMusic(); }
+        saveState();
+      }
+      function syncMusicUI() {
+        const btn = document.getElementById("music-toggle-btn");
+        const eq = document.getElementById("eq-bars");
+        if (btn) btn.textContent = isPlaying ? "❚❚" : "▶";
+        if (eq) eq.classList.toggle("playing", isPlaying);
+      }
+      return { sfx, startMusic, stopMusic, toggleMusic, syncMusicUI };
+    })();
 
-function starGame(){let n=0;show('The Starry Sky','Tap 10 stars to light up the night.','<h2 id="n">0 / 10</h2><div class="field"></div>');orbs(10,'orb','★',()=>{$('#n').textContent=++n+' / 10';if(n==10)win(0,'You collected the stars.<br>Now our little adventure can begin.')})}
-function vineyard(){let n=0;show('The Floating Vineyard','Catch 12 grapes, one for every month.','<h2 id="n">0 / 12</h2><div class="field"></div>');orbs(12,'grape','',()=>{$('#n').textContent=`${C.wishes[n][0]} · ${++n} / 12`;if(n==12)win(1,'Twelve little grapes.<br>Twelve beautiful months.<br>Twelve wishes waiting for you.')})}
+    /* 05. Particle engine & Background Canvas */
+    const ParticleEngine = (() => {
+      const bg = document.getElementById("bg-canvas");
+      const fx = document.getElementById("fx-canvas");
+      const bgCtx = bg.getContext("2d");
+      const fxCtx = fx.getContext("2d");
+      let w = 0, h = 0, stars = [], bursts = [], rafId = null;
 
-function memory(){show('The Memory Island','Match the six pairs.','<div class="cards"></div>');let open=[],found=0;
-[0,1,2,3,4,5,0,1,2,3,4,5].sort(()=>Math.random()-.5).forEach(k=>{const b=btn('♡',()=>{if(open.length>1||b.classList.contains('up'))return;b.classList.add('up');C.photos[k]?b.innerHTML=`<img src="${C.photos[k]}" alt="${C.memories[k]}">`:b.textContent=C.memories[k];open.push([b,k]);if(open.length<2)return;
-if(open[0][1]==k){open=[];tone(780);if(++found==6)win(2,'Some memories are worth keeping forever.')}else later(()=>{open.forEach(([c])=>{c.classList.remove('up');c.textContent='♡'});open=[]},1200)},$('.cards'));b.className=''})}
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth; h = window.innerHeight;
+        bg.width = fx.width = w * dpr; bg.height = fx.height = h * dpr;
+        bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const count = w < 600 ? 70 : 150;
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * w, y: Math.random() * h,
+          r: Math.random() * 1.8 + 0.4,
+          a: Math.random(), da: (Math.random() * 0.015 + 0.005) * (Math.random() < 0.5 ? 1 : -1)
+        }));
+      }
+      function spawnBurst(x, y, count = 26, colors = ["#F7D7B5", "#F4B6CD", "#B89AE8", "#FFF4E6"]) {
+        if (!gameState.animationsEnabled || gameState.reducedMotion) return;
+        const n = w < 600 ? Math.min(count, 16) : count;
+        for (let i = 0; i < n; i++) {
+          const ang = (Math.PI * 2 * i) / n + Math.random() * 0.4;
+          const spd = Math.random() * 4.2 + 1.2;
+          bursts.push({
+            x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 0.8,
+            life: 1, decay: Math.random() * 0.022 + 0.016,
+            size: Math.random() * 3.5 + 1.5,
+            color: colors[i % colors.length]
+          });
+        }
+      }
+      function spawnFireworks(count = 4) {
+        if (!gameState.animationsEnabled || gameState.reducedMotion) return;
+        for (let i = 0; i < count; i++) {
+          setTimeout(() => {
+            spawnBurst(w * (0.2 + Math.random() * 0.6), h * (0.18 + Math.random() * 0.35), 42);
+            AudioEngine.sfx("star");
+          }, i * 320);
+        }
+      }
+      function frame() {
+        if (document.hidden) { rafId = null; return; }
+        bgCtx.clearRect(0, 0, w, h);
+        const grad = bgCtx.createRadialGradient(w * 0.5, h * 0.16, 20, w * 0.5, h * 0.5, Math.max(w, h) * 0.8);
+        grad.addColorStop(0, "rgba(121,45,80,0.22)");
+        grad.addColorStop(0.5, "rgba(41,23,66,0.28)");
+        grad.addColorStop(1, "rgba(11,16,38,0.0)");
+        bgCtx.fillStyle = grad;
+        bgCtx.fillRect(0, 0, w, h);
 
-function roses(){show('The Rose Garden','Tap each bud to make it bloom.','<div id="g"></div><h2 id="m"></h2>');let n=0;C.roses.forEach(m=>{const b=btn('🌷',()=>{$('#m').textContent=m;if(b.classList.contains('on'))return;b.classList.add('on');b.textContent='';tone(600+n*60);if(++n==8)win(3,'A garden full of roses, just for you.')},$('#g'));b.className='rose';b.setAttribute('aria-label','Rosebud')})}
+        for (const s of stars) {
+          s.a += s.da;
+          if (s.a > 1 || s.a < 0.15) s.da *= -1;
+          bgCtx.beginPath();
+          bgCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          bgCtx.fillStyle = `rgba(255,244,230,${s.a.toFixed(2)})`;
+          bgCtx.fill();
+        }
 
-function bridge(){show('The Heart Bridge','Press and hold for three seconds.','<div class="hearts"><span>♥</span><span>♥</span></div>');const h=$('.hearts');let t,ok=false;const end=()=>{if(ok)return;ok=true;h.classList.add('holding');win(4,"Even when we're apart, I'm always with you.")};
-const b=btn('Hold my hand',e=>{if(e.detail==0)end()});b.style.userSelect=b.style.webkitUserSelect='none';b.style.touchAction='none';b.oncontextmenu=e=>e.preventDefault();
-b.onpointerdown=()=>{if(ok)return;h.classList.add('holding');tone(110,.4,.2);t=setTimeout(end,3000);timers.push(t)};b.onpointerup=b.onpointercancel=b.onpointerleave=()=>{clearTimeout(t);if(!ok)h.classList.remove('holding')};btn('Or tap here instead',end)}
+        fxCtx.clearRect(0, 0, w, h);
+        for (let i = bursts.length - 1; i >= 0; i--) {
+          const p = bursts[i];
+          p.x += p.vx; p.y += p.vy; p.vy += 0.06; p.life -= p.decay;
+          if (p.life <= 0) { bursts.splice(i, 1); continue; }
+          fxCtx.globalAlpha = Math.max(0, p.life);
+          fxCtx.fillStyle = p.color;
+          fxCtx.beginPath();
+          fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          fxCtx.fill();
+        }
+        fxCtx.globalAlpha = 1;
+        rafId = requestAnimationFrame(frame);
+      }
+      function start() { if (!rafId) rafId = requestAnimationFrame(frame); }
+      return { resize, spawnBurst, spawnFireworks, start };
+    })();
 
-function ritual(){show('The 12 Grapes of Our New Year',"Remember when we talked about the 12 grapes tradition?<br>I didn't forget. Each grape holds a wish for the months ahead.",'<div id="r"></div>');btn('Begin the 12 Grapes Ritual',e=>{e.target.remove();if(S.grapes.length>11)S.grapes=[];plate()},$('#r'))}
-function plate(){const r=$('#r');r.innerHTML=`<h2>Grapes completed: ${S.grapes.length}/12</h2><div class="months">${C.wishes.map((w,i)=>`<span class="${S.grapes.includes(i)?'on':''}">${w[0].slice(0,3)}</span>`).join('')}</div><div class="plate"></div>🕯️ 🌹 🕯️`;
-C.wishes.forEach(([m,t,w],i)=>{const b=btn('',()=>{S.grapes.push(i);save();tone(520+i*40,1.2);burst(innerWidth/2,200,60);r.innerHTML=`<div class="card"><p>${m}</p><h2>${t}</h2><p>${w}</p></div>`;const last=S.grapes.length>11;btn(last?'One moment...':'Continue to the next grape',()=>{if(last){r.innerHTML='';win(5,"Wait...<br>There's one more.")}else plate()},r)},$('.plate'));b.className='grape';b.setAttribute('aria-label',m+' grape');if(S.grapes.includes(i))b.style.visibility='hidden'})}
+    /* UI helpers */
+    let activeTimers = [];
+    function clearLevelTimers() { activeTimers.forEach(clearTimeout); activeTimers = []; }
+    function later(fn, ms) { const id = setTimeout(fn, ms); activeTimers.push(id); return id; }
 
-function golden(){show('The 13th Grape',"This one isn't for January, February or any other month.<br>This one is for us. For every year after this one.<br>For all the memories we haven't made yet, and for the future I hope we get to build together.",'<div class="grape gold" style="margin:auto"></div><p>Tap the glowing star to draw our heart.</p><svg viewBox="-5 0 110 100"><path id="p" fill="none" stroke="#ffd98a" stroke-width="1.5"/></svg>');
-const pts=[[50,30],[85,22],[68,70],[32,70],[15,22]],seg=['Q75 0 85 22','Q100 45 68 70','L50 90 L32 70','Q0 45 15 22','Q25 0 50 30'],svg=$('svg');let d='M50 30',n=0;
-const dots=pts.map(([a,b],i)=>{const t=document.createElementNS(svg.namespaceURI,'text');Object.entries({x:a,y:b+5,'text-anchor':'middle','font-size':16,fill:'#fff4e6',tabindex:0,role:'button','aria-label':'Star '+(i+1)}).forEach(v=>t.setAttribute(...v));t.textContent='★';svg.append(t);t.onclick=()=>{if(i!=n%5||n>4)return;t.setAttribute('fill','#ffd98a');tone(600+n*120,1);if(n)d+=seg[n-1];if(++n==5){d+=seg[4];later(()=>win(6,'My 13th Wish Is You.<br><small>In every new year, in every new chapter, and in every beautiful moment ahead, I hope it\'s you and me.</small>'),600)}$('#p').setAttribute('d',d);glow()};t.onkeydown=e=>{if(e.key=='Enter')t.onclick()};return t});
-const glow=()=>dots.forEach((t,i)=>t.setAttribute('font-size',i==n?24:16));glow()}
+    function showToast(msg) {
+      const box = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      el.className = "toast"; el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 350); }, 3000);
+    }
 
-function fireworks(){for(let i=0;i<12;i++)later(()=>{burst(Math.random()*innerWidth,Math.random()*innerHeight*.6,70);tone(150+Math.random()*200,.3,.05)},i*450)}
-function palace(){S.done=8;save();const L=['To more laughter.','To more late-night conversations.','To more adventures.','To more photographs.','To more dreams.','To more love.','And to another beautiful year with you.',`<h1>Happy New Year 2027, ${C.name}.<br>Here's to Us.<br>I Love You.</h1>`];
-show('The New Year Palace','',L.map((l,i)=>`<div class="line" style="animation-delay:${i*1.6}s">${l}</div>`).join(''));fireworks();btn('Celebrate again',fireworks);btn('Read my love letter',letter);btn('Revisit the 12 grapes',ritual)}
-function letter(){show('A letter for you','',`<button class="main" id="o">Open my letter 💌</button>`);$('#o').onclick=()=>{$('#o').outerHTML=`<div class="letter">${C.letter.replace(/\n/g,'<br>')}<div class="sign">${C.sender}</div></div>`;tone(700,1.5)}}
+    function unlockAchievement(id) {
+      if (gameState.achievements.includes(id)) return;
+      gameState.achievements.push(id);
+      const def = GAME_CONFIG.achievements.find(a => a.id === id);
+      AudioEngine.sfx("achievement");
+      ParticleEngine.spawnBurst(window.innerWidth * 0.5, 110, 32);
+      showToast(`🏆 Achievement Unlocked: ${def ? def.name : id}`);
+      saveState();
+    }
 
-const levels=[['The Starry Sky',starGame],['The Floating Vineyard',vineyard],['The Memory Island',memory],['The Rose Garden',roses],['The Heart Bridge',bridge],['The 12 Grapes Ritual',ritual],['The Secret Galaxy',golden],['The New Year Palace',palace]];
-intro();
-</script>
+    function addInventory(id) {
+      if (!gameState.inventory.includes(id)) { gameState.inventory.push(id); saveState(); }
+    }
+
+    function syncHUD(label = "World Map") {
+      const hud = document.getElementById("game-hud");
+      const mw = document.getElementById("music-widget");
+      const onWelcome = document.getElementById("screen-welcome").classList.contains("active");
+      hud.classList.toggle("visible", !onWelcome);
+      mw.classList.toggle("visible", !onWelcome);
+
+      document.getElementById("hud-game-title").textContent = GAME_CONFIG.gameTitle;
+      document.getElementById("hud-level-label").textContent = label;
+      document.getElementById("hud-stars").textContent = gameState.starsCollected;
+      document.getElementById("hud-grapes").textContent = Math.max(gameState.grapesCollected, gameState.completedWishes.length);
+      document.getElementById("hud-gifts").textContent = gameState.openedGifts.length;
+      const pct = Math.min(100, Math.round((gameState.completedLevels.length / LEVELS.length) * 100));
+      document.getElementById("hud-progress-fill").style.width = `${pct}%`;
+    }
+
+    /* 06. Screen navigation */
+    function showScreen(id, label = "") {
+      clearLevelTimers();
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      const target = document.getElementById(id);
+      if (target) target.classList.add("active");
+      syncHUD(label || id.replace("screen-", ""));
+      if (id === "screen-map") renderMap();
+      if (id === "screen-inventory") renderInventory();
+      if (id === "screen-achievements") renderAchievements();
+      if (id === "screen-finale") renderFinale();
+    }
+
+    function openModal(title, html) {
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-body").innerHTML = html;
+      document.getElementById("modal-backdrop").classList.add("open");
+    }
+    function closeModal() { document.getElementById("modal-backdrop").classList.remove("open"); }
+
+    /* 07. World map */
+    function isLevelUnlocked(lvl) {
+      if (lvl.id === 1) return true;
+      if (lvl.id === 9) return gameState.completedLevels.includes(2) || gameState.completedLevels.includes(8);
+      if (lvl.id === 10) return gameState.completedWishes.length >= 12;
+      if (lvl.id === 11) return gameState.completedLevels.includes(10) || gameState.completedWishes.length >= 12;
+      return gameState.completedLevels.includes(lvl.id - 1);
+    }
+
+    function renderMap() {
+      const grid = document.getElementById("island-grid");
+      grid.innerHTML = "";
+      LEVELS.forEach(lvl => {
+        const unlocked = isLevelUnlocked(lvl);
+        const done = gameState.completedLevels.includes(lvl.id);
+        const card = document.createElement("button");
+        card.className = `island-card ${unlocked ? "" : "locked"} ${done ? "completed" : ""}`;
+        card.innerHTML = `
+          <span class="island-badge">${lvl.short}</span>
+          <span class="island-name">${lvl.name}</span>
+          <span class="island-status">${done ? "★ Completed" : unlocked ? "✦ Ready to explore" : "🔒 Unlock previous"}</span>
+        `;
+        card.addEventListener("click", () => {
+          if (!unlocked) { showToast("Complete the earlier island first to unlock this path."); return; }
+          launchLevel(lvl.id);
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    /* 08. Level progression & 09–18. Levels */
+    function completeLevel(id, rewardText = "") {
+      if (!gameState.completedLevels.includes(id)) {
+        gameState.completedLevels.push(id);
+        if (id >= gameState.currentLevel) gameState.currentLevel = Math.min(LEVELS.length, id + 1);
+        saveState();
+      }
+      if (gameState.completedLevels.length >= LEVELS.length) {
+        gameState.finalEndingUnlocked = true;
+        unlockAchievement("adventurer");
+        saveState();
+      }
+      if (rewardText) showToast(`✦ ${rewardText}`);
+    }
+
+    function launchLevel(id) {
+      const lvl = LEVELS.find(l => l.id === id) || LEVELS[0];
+      showScreen("screen-level", `${lvl.short}: ${lvl.name}`);
+      const shell = document.getElementById("level-shell");
+      const headerHtml = `
+        <div class="level-top">
+          <div>
+            <div style="font-size:0.78rem;color:var(--gold);text-transform:uppercase;letter-spacing:0.1em;">${lvl.short}</div>
+            <h2 class="level-title">${lvl.name}</h2>
+          </div>
+          <button class="btn-ghost" data-go-map>World Map</button>
+        </div>
+      `;
+
+      if (id === 1) {
+        let caught = 0;
+        shell.innerHTML = `${headerHtml}<p class="level-hint">Tap 10 falling stars to light up the night sky. No penalties for missing.</p><div id="arena" class="play-arena"></div><div class="basket-meter"><span>Stars Caught: <strong id="lvl1-count">0</strong> / 10</span><button id="lvl1-next" class="btn-gold" style="display:none;">Unlock Floating Vineyard →</button></div>`;
+        const arena = document.getElementById("arena");
+        const spawn = () => {
+          if (caught >= 10 || !document.getElementById("arena")) return;
+          const el = document.createElement("button");
+          el.className = "floating-target";
+          el.setAttribute("aria-label", "Catch falling star");
+          el.innerHTML = `<svg width="36" height="36" viewBox="0 0 40 40"><polygon points="20,2 25,14 38,15 28,24 31,37 20,30 9,37 12,24 2,15 15,14" fill="#F7D7B5" stroke="#FFF4E6" stroke-width="1.5"/></svg>`;
+          el.style.left = `${8 + Math.random() * 82}%`;
+          el.style.top = `-40px`;
+          arena.appendChild(el);
+          let y = -40;
+          const fall = () => {
+            if (!el.isConnected) return;
+            y += 1.25;
+            el.style.top = `${y}px`;
+            if (y < arena.clientHeight - 20) later(fall, 24);
+            else el.remove();
+          };
+          later(fall, 30);
+          el.addEventListener("pointerdown", (e) => {
+            if (el.dataset.done) return;
+            el.dataset.done = "1";
+            caught++; gameState.starsCollected++;
+            AudioEngine.sfx("star");
+            ParticleEngine.spawnBurst(e.clientX, e.clientY, 16);
+            document.getElementById("lvl1-count").textContent = Math.min(10, caught);
+            el.remove();
+            if (caught >= 10) {
+              addInventory("stars");
+              unlockAchievement("star_collector");
+              completeLevel(1, "You collected the stars. Now our little adventure can begin.");
+              document.getElementById("lvl1-next").style.display = "inline-flex";
+              saveState();
+            }
+          });
+          later(spawn, 680);
+        };
+        for (let i = 0; i < 4; i++) later(spawn, i * 260);
+        document.getElementById("lvl1-next").addEventListener("click", () => launchLevel(2));
+      } else if (id === 2) {
+        const months = GAME_CONFIG.monthlyWishes.map(m => m.month);
+        const caughtSet = new Set(gameState.vineyardMonths);
+        shell.innerHTML = `${headerHtml}<p class="level-hint">Catch all 12 floating grapes — one for every month of 2027.</p><div id="arena" class="play-arena"></div><div class="basket-meter"><div id="basket-label">Basket: <strong>${caughtSet.size}</strong> / 12</div><div class="month-pills" id="month-pills">${months.map(m => `<span class="month-pill ${caughtSet.has(m) ? "lit" : ""}">${m}</span>`).join("")}</div><button id="lvl2-next" class="btn-gold" style="display:${caughtSet.size >= 12 ? "inline-flex" : "none"};">Unlock 12 Grapes Ritual →</button></div>`;
+        const arena = document.getElementById("arena");
+        const spawnGrape = () => {
+          if (caughtSet.size >= 12 || !document.getElementById("arena")) return;
+          const nextMonth = months.find(m => !caughtSet.has(m)) || months[0];
+          const el = document.createElement("button");
+          el.className = "floating-target";
+          el.setAttribute("aria-label", `Catch ${nextMonth} grape`);
+          el.innerHTML = `<svg width="38" height="38" viewBox="0 0 40 40"><circle cx="20" cy="22" r="14" fill="#792D50" stroke="#E7B79A" stroke-width="2"/><circle cx="15" cy="17" r="4" fill="#F4B6CD" opacity="0.65"/></svg>`;
+          el.style.left = `${10 + Math.random() * 80}%`;
+          el.style.top = `${15 + Math.random() * 72}%`;
+          arena.appendChild(el);
+          el.addEventListener("pointerdown", (e) => {
+            if (el.dataset.done) return;
+            el.dataset.done = "1";
+            caughtSet.add(nextMonth);
+            gameState.vineyardMonths = Array.from(caughtSet);
+            gameState.grapesCollected = Math.max(gameState.grapesCollected, caughtSet.size);
+            AudioEngine.sfx("grape");
+            ParticleEngine.spawnBurst(e.clientX, e.clientY, 18, ["#B89AE8", "#F4B6CD", "#E7B79A"]);
+            showToast(`🍇 ${nextMonth} grape gathered!`);
+            document.getElementById("basket-label").innerHTML = caughtSet.size >= 12 ? "✨ Golden Plate Ready: <strong>12</strong> / 12" : `Basket: <strong>${caughtSet.size}</strong> / 12`;
+            document.getElementById("month-pills").innerHTML = months.map(m => `<span class="month-pill ${caughtSet.has(m) ? "lit" : ""}">${m}</span>`).join("");
+            el.remove();
+            if (caughtSet.size >= 12) {
+              addInventory("grapes");
+              unlockAchievement("vineyard_explorer");
+              completeLevel(2, "Twelve little grapes. Twelve beautiful months. Twelve wishes waiting for you.");
+              document.getElementById("lvl2-next").style.display = "inline-flex";
+              saveState();
+            }
+          });
+          later(() => { if (el.isConnected) el.remove(); }, 3400);
+          later(spawnGrape, 780);
+        };
+        for (let i = 0; i < 4; i++) later(spawnGrape, i * 250);
+        document.getElementById("lvl2-next").addEventListener("click", () => launchLevel(9));
+      } else if (id === 3) {
+        const deck = [...GAME_CONFIG.memories, ...GAME_CONFIG.memories]
+          .map((m, idx) => ({ ...m, key: idx }))
+          .sort(() => Math.random() - 0.5);
+        let first = null, lock = false, matchedPairs = 0;
+        shell.innerHTML = `${headerHtml}<p class="level-hint">Match all 6 Polaroid memory pairs. Placeholder slots are ready for your real photographs.</p><div id="mem-grid" class="memory-grid"></div><p id="mem-status" style="margin-top:14px;color:var(--gold);"></p>`;
+        const grid = document.getElementById("mem-grid");
+        deck.forEach(item => {
+          const card = document.createElement("button");
+          card.className = "polaroid";
+          card.innerHTML = `<div class="polaroid-inner"><div class="polaroid-face polaroid-back">✦</div><div class="polaroid-face polaroid-front"><div style="font-size:1.5rem;">📷</div><span>${item.slot}</span><small style="font-size:0.68rem;opacity:0.75;">${item.caption}</small></div></div>`;
+          card.addEventListener("click", () => {
+            if (lock || card.classList.contains("flipped") || card.classList.contains("matched")) return;
+            card.classList.add("flipped");
+            if (!first) { first = { card, slot: item.slot }; return; }
+            if (first.slot === item.slot) {
+              first.card.classList.add("matched"); card.classList.add("matched");
+              matchedPairs++; AudioEngine.sfx("star"); first = null;
+              if (matchedPairs === 6) {
+                addInventory("memory_crystal"); unlockAchievement("memory_keeper"); completeLevel(3, "Some memories are worth keeping forever.");
+                document.getElementById("mem-status").textContent = "💛 Heart collage complete! Memory Crystal unlocked.";
+              }
+            } else {
+              lock = true;
+              const prev = first.card; first = null;
+              later(() => { prev.classList.remove("flipped"); card.classList.remove("flipped"); lock = false; }, 720);
+            }
+          });
+          grid.appendChild(card);
+        });
+      } else if (id === 4) {
+        const bloomed = new Set(gameState.bloomedRoses);
+        shell.innerHTML = `${headerHtml}<p class="level-hint">Tap each rosebud to let it bloom under the moon.</p><div id="rose-grid" class="rose-grid"></div><div style="margin-top:16px;text-align:center;"><button id="bouquet-btn" class="btn-gold" ${bloomed.size >= 8 ? "" : "disabled"}>Collect Your Bouquet (${bloomed.size}/8)</button></div>`;
+        const grid = document.getElementById("rose-grid");
+        GAME_CONFIG.roseMessages.forEach((msg, idx) => {
+          const isOpen = bloomed.has(idx);
+          const btn = document.createElement("button");
+          btn.className = `rose-card ${isOpen ? "bloomed" : ""}`;
+          btn.innerHTML = `<div style="font-size:2rem;">${isOpen ? "🌹" : "🌱"}</div><div class="rose-msg">${isOpen ? msg : "Tap to bloom"}</div>`;
+          btn.addEventListener("click", (e) => {
+            bloomed.add(idx); gameState.bloomedRoses = Array.from(bloomed);
+            AudioEngine.sfx("bloom"); ParticleEngine.spawnBurst(e.clientX, e.clientY, 18, ["#F4B6CD", "#E7B79A"]);
+            btn.classList.add("bloomed");
+            btn.innerHTML = `<div style="font-size:2rem;">🌹</div><div class="rose-msg">${msg}</div>`;
+            const bBtn = document.getElementById("bouquet-btn");
+            bBtn.textContent = `Collect Your Bouquet (${bloomed.size}/8)`;
+            bBtn.disabled = bloomed.size < 8;
+            saveState();
+          });
+          grid.appendChild(btn);
+        });
+        document.getElementById("bouquet-btn").addEventListener("click", () => {
+          addInventory("golden_rose"); unlockAchievement("rose_collector"); completeLevel(4, "A garden full of roses, just for you.");
+          showToast("🌹 Golden Rose added to your inventory!");
+        });
+      } else if (id === 5) {
+        shell.innerHTML = `${headerHtml}<p class="level-hint">Write a private wish, pick a lantern hue, and release 3 lanterns into the night sky. Wishes stay local.</p>
+          <div style="display:grid;gap:12px;max-width:520px;">
+            <textarea id="lantern-wish" rows="3" placeholder="Write your wish for 2027..." style="padding:12px;border-radius:14px;background:rgba(255,255,255,0.07);border:1px solid var(--gold);"></textarea>
+            <select id="lantern-color" style="padding:10px;border-radius:12px;background:#1a1338;border:1px solid var(--gold);">
+              <option value="Lavender">Lavender</option><option value="Rose pink">Rose pink</option>
+              <option value="Champagne gold">Champagne gold</option><option value="Soft blue">Soft blue</option><option value="Warm orange">Warm orange</option>
+            </select>
+            <button id="release-lantern-btn" class="btn-gold">Light &amp; Release Lantern</button>
+          </div>
+          <p id="lantern-status" style="margin-top:14px;color:var(--gold);">Lanterns released: ${gameState.lanternsReleased} / 3</p>`;
+        document.getElementById("release-lantern-btn").addEventListener("click", () => {
+          const text = document.getElementById("lantern-wish").value.trim() || "A quiet wish for 2027";
+          const color = document.getElementById("lantern-color").value;
+          gameState.personalWishes.push({ text, color, at: new Date().toISOString() });
+          gameState.lanternsReleased++;
+          AudioEngine.sfx("star"); ParticleEngine.spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.5, 28, ["#F7D7B5", "#B89AE8", "#F4B6CD"]);
+          document.getElementById("lantern-wish").value = "";
+          document.getElementById("lantern-status").textContent = `Lanterns released: ${gameState.lanternsReleased} / 3 — May every wish you release tonight find its way back to you as happiness.`;
+          if (gameState.lanternsReleased >= 3) {
+            addInventory("wish_lantern"); unlockAchievement("wish_maker"); completeLevel(5, "Wish Lantern unlocked!");
+          }
+          saveState();
+        });
+      } else if (id === 6) {
+        const opened = new Set(gameState.openedGifts);
+        shell.innerHTML = `${headerHtml}<p class="level-hint">Open the castle's floating gifts. Gift 6 unlocks after the 12 Grapes Ritual.</p><div id="gift-grid" class="inv-grid"></div>`;
+        const grid = document.getElementById("gift-grid");
+        GAME_CONFIG.giftMessages.forEach(g => {
+          const lockedSecret = g.id === 6 && gameState.completedWishes.length < 12;
+          const isOpen = opened.has(g.id);
+          const card = document.createElement("button");
+          card.className = `inv-item ${lockedSecret ? "locked" : ""}`;
+          card.innerHTML = `<div style="font-size:2rem;">${lockedSecret ? "🔒" : isOpen ? "✨" : "🎁"}</div><strong>Gift ${g.id}: ${g.title}</strong><p style="font-size:0.82rem;margin-top:6px;color:var(--lavender);">${lockedSecret ? "Complete the 12 Grapes Ritual first" : isOpen ? g.msg : "Tap to unwrap"}</p>`;
+          card.addEventListener("click", (e) => {
+            if (lockedSecret) { showToast("Finish Level 9 (12 Grapes Ritual) to open Gift 6."); return; }
+            opened.add(g.id); gameState.openedGifts = Array.from(opened);
+            AudioEngine.sfx("gift"); ParticleEngine.spawnBurst(e.clientX, e.clientY, 24);
+            openModal(`Gift ${g.id}: ${g.title}`, `<p style="font-family:var(--font-romantic);font-size:1.3rem;line-height:1.65;">${g.msg}</p>`);
+            if (opened.size >= 5) { addInventory("mystery_gifts"); unlockAchievement("mystery_unlocked"); }
+            if (opened.size >= 6) completeLevel(6, "All six Mystery Gifts unlocked!");
+            saveState();
+            launchLevel(6);
+          });
+          grid.appendChild(card);
+        });
+      } else if (id === 7) {
+        let holdTimer = null, progress = 0;
+        shell.innerHTML = `${headerHtml}<p class="level-hint">Hold "Hold My Hand" for 3 seconds (or use the accessible tap button) to bring both hearts across the bridge.</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:36px 20px;border-radius:20px;background:rgba(255,255,255,0.04);">
+            <span id="h-left" style="font-size:2.6rem;transition:transform 0.2s;">💛</span>
+            <div style="flex:1;height:4px;margin:0 14px;background:rgba(255,255,255,0.14);border-radius:4px;overflow:hidden;"><div id="bridge-bar" style="height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--soft-pink));"></div></div>
+            <span id="h-right" style="font-size:2.6rem;transition:transform 0.2s;">💗</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px;">
+            <button id="hold-hand-btn" class="btn-gold">Hold My Hand (3s)</button>
+            <button id="tap-bridge-btn" class="btn-ghost">Connect Hearts (Accessible Tap)</button>
+          </div>`;
+        const finishBridge = () => {
+          progress = 100;
+          document.getElementById("bridge-bar").style.width = "100%";
+          document.getElementById("h-left").style.transform = "translateX(40px) scale(1.2)";
+          document.getElementById("h-right").style.transform = "translateX(-40px) scale(1.2)";
+          gameState.heartBridgeDone = true;
+          addInventory("heart_crystal"); unlockAchievement("heart_connector"); completeLevel(7, "Even when we're apart, I'm always with you.");
+          ParticleEngine.spawnFireworks(2);
+          saveState();
+        };
+        const holdBtn = document.getElementById("hold-hand-btn");
+        holdBtn.addEventListener("pointerdown", () => {
+          clearInterval(holdTimer);
+          holdTimer = setInterval(() => {
+            progress += 5;
+            document.getElementById("bridge-bar").style.width = `${Math.min(100, progress)}%`;
+            if (progress >= 100) { clearInterval(holdTimer); finishBridge(); }
+          }, 150);
+        });
+        ["pointerup", "pointerleave", "pointercancel"].forEach(ev => holdBtn.addEventListener(ev, () => clearInterval(holdTimer)));
+        document.getElementById("tap-bridge-btn").addEventListener("click", finishBridge);
+      } else if (id === 8) {
+        let angle = 330;
+        shell.innerHTML = `${headerHtml}<p class="level-hint">Rotate the clock hands to midnight (0° / 360°) or tap Activate Midnight.</p>
+          <div style="text-align:center;padding:18px;">
+            <div id="clock-deg" style="font-family:var(--font-display);font-size:2rem;color:var(--gold-bright);">11:55 — ${angle}°</div>
+            <div style="display:flex;gap:12px;justify-content:center;margin-top:16px;flex-wrap:wrap;">
+              <button id="clock-step" class="btn-ghost">Turn Hands +10°</button>
+              <button id="clock-done" class="btn-gold">Activate Midnight Chime</button>
+            </div>
+          </div>`;
+        document.getElementById("clock-step").addEventListener("click", () => {
+          angle = (angle + 10) % 360;
+          document.getElementById("clock-deg").textContent = angle === 0 ? "12:00 Midnight!" : `Approaching Midnight — ${angle}°`;
+          AudioEngine.sfx("chime");
+        });
+        document.getElementById("clock-done").addEventListener("click", () => {
+          angle = 0; gameState.clockDone = true;
+          document.getElementById("clock-deg").textContent = "12:00 — Midnight is here. A new chapter is about to begin.";
+          addInventory("golden_clock"); unlockAchievement("midnight_keeper"); completeLevel(8, "Midnight is here.");
+          ParticleEngine.spawnFireworks(3);
+          saveState();
+        });
+      } else if (id === 9) {
+        const doneSet = new Set(gameState.completedWishes);
+        shell.innerHTML = `${headerHtml}
+          <p class="hero-script" style="font-size:2rem;">The 12 Grapes of Our New Year</p>
+          <p class="level-hint">Remember when we talked about the 12 grapes tradition? I didn't forget. Tap each grape to reveal its 2027 wish.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+            <strong>Grapes Completed: <span id="ritual-count">${doneSet.size}</span> / 12</strong>
+            <button id="ritual-midnight-btn" class="btn-ghost">✨ Midnight Mode (Gentle Auto-Reveal)</button>
+          </div>
+          <div id="ritual-plate" class="ritual-plate"></div>
+          <div id="ritual-wish-box" class="glass-panel" style="padding:18px;text-align:center;min-height:92px;">Select a grape on the golden plate.</div>
+          <div id="ritual-next-wrap" style="margin-top:14px;text-align:center;display:${doneSet.size >= 12 ? "block" : "none"};">
+            <button id="ritual-next-btn" class="btn-gold">Discover the Secret 13th Grape →</button>
+          </div>`;
+        const plate = document.getElementById("ritual-plate");
+        const revealGrape = (idx, ev) => {
+          const item = GAME_CONFIG.monthlyWishes[idx];
+          doneSet.add(idx); gameState.completedWishes = Array.from(doneSet);
+          gameState.grapesCollected = Math.max(gameState.grapesCollected, doneSet.size);
+          AudioEngine.sfx("grape");
+          if (ev) ParticleEngine.spawnBurst(ev.clientX, ev.clientY, 22, ["#B89AE8", "#F7D7B5", "#F4B6CD"]);
+          document.getElementById("ritual-count").textContent = doneSet.size;
+          document.getElementById("ritual-wish-box").innerHTML = `<div style="color:var(--gold);font-size:0.85rem;text-transform:uppercase;letter-spacing:0.1em;">Grape ${idx + 1} · ${item.month}</div><h3 style="font-family:var(--font-display);font-size:1.45rem;margin:4px 0;">${item.title}</h3><p style="font-family:var(--font-romantic);font-size:1.25rem;">${item.wish}</p>`;
+          const gEl = plate.querySelector(`[data-g="${idx}"]`);
+          if (gEl) gEl.classList.add("used");
+          if (doneSet.size >= 12) {
+            gameState.secretGrapeUnlocked = true;
+            addInventory("grapes"); unlockAchievement("twelve_wishes"); completeLevel(9, "All 12 wishes unlocked! The 13th Golden Grape awaits.");
+            document.getElementById("ritual-next-wrap").style.display = "block";
+          }
+          saveState();
+        };
+        GAME_CONFIG.monthlyWishes.forEach((m, idx) => {
+          const rad = (idx / 12) * Math.PI * 2 - Math.PI / 2;
+          const x = 50 + Math.cos(rad) * 35;
+          const y = 50 + Math.sin(rad) * 35;
+          const btn = document.createElement("button");
+          btn.className = `ritual-grape ${doneSet.has(idx) ? "used" : ""}`;
+          btn.dataset.g = idx;
+          btn.style.left = `${x}%`; btn.style.top = `${y}%`;
+          btn.setAttribute("aria-label", `${m.month} grape`);
+          btn.innerHTML = `<svg width="42" height="42" viewBox="0 0 44 44"><circle cx="22" cy="24" r="16" fill="#792D50" stroke="#F7D7B5" stroke-width="2"/><ellipse cx="16" cy="17" rx="5" ry="3" fill="#FFF4E6" opacity="0.55"/></svg>`;
+          btn.addEventListener("click", (e) => revealGrape(idx, e));
+          plate.appendChild(btn);
+        });
+        document.getElementById("ritual-midnight-btn").addEventListener("click", () => {
+          GAME_CONFIG.monthlyWishes.forEach((_, idx) => {
+            if (!doneSet.has(idx)) later(() => revealGrape(idx), idx * 550);
+          });
+        });
+        const nextBtn = document.getElementById("ritual-next-btn");
+        if (nextBtn) nextBtn.addEventListener("click", () => launchLevel(10));
+      } else if (id === 10) {
+        let connected = 0;
+        shell.innerHTML = `${headerHtml}
+          <p class="hero-script" style="font-size:2.2rem;">Wait... There's one more.</p>
+          <p class="level-hint">This one isn't for January, February or any other month. This one is for us. Connect 5 glowing stars around the golden grape to form a heart constellation.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:24px;">
+            ${[1,2,3,4,5].map(n => `<button class="btn-gold star-node" data-n="${n}">✦ Star ${n}</button>`).join("")}
+          </div>
+          <div id="grape13-reveal" class="glass-panel" style="display:none;padding:22px;text-align:center;">
+            <h3 style="font-family:var(--font-script);font-size:2.4rem;color:var(--gold-bright);">My 13th Wish Is You.</h3>
+            <p style="font-family:var(--font-romantic);font-size:1.3rem;">In every new year, in every new chapter, and in every beautiful moment ahead, I hope it's you and me.</p>
+            <button id="to-palace-btn" class="btn-gold" style="margin-top:12px;">Enter The New Year Palace →</button>
+          </div>`;
+        document.querySelectorAll(".star-node").forEach(btn => {
+          btn.addEventListener("click", (e) => {
+            if (btn.dataset.done) return;
+            btn.dataset.done = "1"; btn.style.opacity = "0.55";
+            connected++; AudioEngine.sfx("star"); ParticleEngine.spawnBurst(e.clientX, e.clientY, 24);
+            if (connected >= 5) {
+              gameState.secretEndingUnlocked = true;
+              addInventory("golden_heart"); unlockAchievement("golden_wish"); completeLevel(10, "The Golden Heart unlocked!");
+              document.getElementById("grape13-reveal").style.display = "block";
+              ParticleEngine.spawnFireworks(4);
+              saveState();
+            }
+          });
+        });
+        document.getElementById("to-palace-btn").addEventListener("click", () => showScreen("screen-finale", "The New Year Palace"));
+      } else {
+        showScreen("screen-finale", "The New Year Palace");
+      }
+    }
+
+    /* Bonus mini-games & keepsakes */
+    function openBonus(kind) {
+      if (kind === "scratch") {
+        const html = `<p style="margin-bottom:12px;color:var(--lavender);">Scratch each rose-gold card with your mouse or finger to reveal ~60% and claim your surprise.</p><div id="scratch-list" class="scratch-grid"></div>`;
+        openModal("Scratch to Reveal a Surprise", html);
+        const list = document.getElementById("scratch-list");
+        GAME_CONFIG.scratchRewards.forEach((reward, i) => {
+          const card = document.createElement("div");
+          card.className = "scratch-card";
+          card.innerHTML = `<div class="scratch-reward"><strong>Reward #${i + 1}</strong><span style="font-family:var(--font-romantic);font-size:1.1rem;margin-top:6px;">${reward}</span></div><canvas class="scratch-canvas"></canvas>`;
+          list.appendChild(card);
+          const c = card.querySelector("canvas");
+          const ctx = c.getContext("2d");
+          requestAnimationFrame(() => {
+            c.width = card.clientWidth; c.height = card.clientHeight;
+            const g = ctx.createLinearGradient(0, 0, c.width, c.height);
+            g.addColorStop(0, "#E7B79A"); g.addColorStop(0.5, "#F7D7B5"); g.addColorStop(1, "#B89AE8");
+            ctx.fillStyle = g; ctx.fillRect(0, 0, c.width, c.height);
+            ctx.fillStyle = "#291742"; ctx.font = "600 13px Poppins, sans-serif";
+            ctx.fillText("Scratch Here", 16, c.height / 2 + 4);
+          });
+          let drawing = false, cleared = false;
+          const scratchAt = (clientX, clientY) => {
+            if (cleared) return;
+            const rect = c.getBoundingClientRect();
+            const x = clientX - rect.left, y = clientY - rect.top;
+            ctx.globalCompositeOperation = "destination-out";
+            ctx.beginPath(); ctx.arc(x, y, 18, 0, Math.PI * 2); ctx.fill();
+            const data = ctx.getImageData(0, 0, c.width, c.height).data;
+            let transparent = 0;
+            for (let p = 3; p < data.length; p += 16) if (data[p] === 0) transparent++;
+            if (transparent / (data.length / 16) > 0.58) {
+              cleared = true; c.style.opacity = "0"; c.style.transition = "opacity 0.5s";
+              if (!gameState.scratchRevealed.includes(i)) gameState.scratchRevealed.push(i);
+              addInventory("scratch_rewards"); AudioEngine.sfx("star"); saveState();
+            }
+          };
+          c.addEventListener("pointerdown", e => { drawing = true; scratchAt(e.clientX, e.clientY); });
+          c.addEventListener("pointermove", e => { if (drawing) scratchAt(e.clientX, e.clientY); });
+          window.addEventListener("pointerup", () => { drawing = false; }, { once: true });
+        });
+      } else if (kind === "shooting") {
+        openModal("Shooting Star Wishes", `
+          <p style="font-family:var(--font-romantic);font-size:1.2rem;">Whatever your heart wishes for this year, I hope it finds its way to you.</p>
+          <textarea id="ss-input" rows="2" placeholder="Make a wish..." style="width:100%;margin:10px 0;padding:10px;border-radius:12px;background:rgba(255,255,255,0.08);border:1px solid var(--gold);"></textarea>
+          <button id="ss-save" class="btn-gold">Launch Into Galaxy (Local)</button>
+          <ul id="ss-list" style="margin-top:12px;padding-left:18px;font-size:0.9rem;color:var(--lavender);">${gameState.personalWishes.map(w => `<li>✦ ${w.text}</li>`).join("")}</ul>
+        `);
+        document.getElementById("ss-save").addEventListener("click", () => {
+          const val = document.getElementById("ss-input").value.trim();
+          if (!val) return;
+          gameState.personalWishes.push({ text: val, at: Date.now() });
+          saveState(); AudioEngine.sfx("star"); ParticleEngine.spawnFireworks(2);
+          openBonus("shooting");
+        });
+      } else if (kind === "constellation") {
+        openModal("Memory Constellation — Our Little Universe", `
+          <p style="font-family:var(--font-romantic);font-size:1.25rem;color:var(--soft-pink);">In a sky full of stars, you're my favourite constellation.</p>
+          <div style="display:grid;gap:8px;margin-top:12px;">
+            ${GAME_CONFIG.memories.map((m, idx) => `<div class="glass-panel" style="padding:12px;">✦ Star ${idx + 1}: <strong>${m.slot}</strong> — <span style="color:var(--lavender);">${m.caption}</span></div>`).join("")}
+            <div class="glass-panel" style="padding:12px;border-color:var(--gold-bright);">🌠 Hidden Shooting Star: ${GAME_CONFIG.secretMessages.key}</div>
+          </div>
+        `);
+      } else if (kind === "lovejar") {
+        const idx = (gameState.loveJarIndex + 1) % GAME_CONFIG.loveNotes.length;
+        gameState.loveJarIndex = idx; saveState(); AudioEngine.sfx("bloom");
+        openModal("Magical Love Jar (104 Notes)", `
+          <div style="text-align:center;padding:12px;">
+            <div style="font-size:2.6rem;">🫙</div>
+            <p style="font-family:var(--font-romantic);font-size:1.45rem;margin:14px 0;color:var(--ivory);">"${GAME_CONFIG.loveNotes[idx]}"</p>
+            <button id="jar-next" class="btn-gold">Pull Another Note</button>
+          </div>
+        `);
+        document.getElementById("jar-next").addEventListener("click", () => openBonus("lovejar"));
+      } else if (kind === "wrapped") {
+        const slides = [
+          "2026... What a beautiful year it has been.",
+          "Some moments became memories. (Photo collage placeholder)",
+          "Some ordinary days became extraordinary. (Candid placeholder)",
+          "We laughed, we talked, we grew and we created our own little world.",
+          "And through it all, you were one of the most beautiful parts of my year.",
+          "My favourite memory of 2026... (Personal photo slot)",
+          "What I'm looking forward to in 2027... 12 grapes, new roads, and more time together.",
+          "Out of everything this year brought me, having you was my favourite part."
+        ];
+        let sIdx = 0;
+        const renderSlide = () => {
+          openModal("Our 2026 Wrapped", `
+            <div style="text-align:center;padding:24px 12px;">
+              <div style="font-size:0.8rem;color:var(--gold);">Slide ${sIdx + 1} / ${slides.length}</div>
+              <p style="font-family:var(--font-romantic);font-size:1.55rem;margin:18px 0;">${slides[sIdx]}</p>
+              <div style="display:flex;gap:10px;justify-content:center;">
+                <button id="wr-prev" class="btn-ghost">← Prev</button>
+                <button id="wr-next" class="btn-gold">Next →</button>
+              </div>
+            </div>
+          `);
+          document.getElementById("wr-prev").addEventListener("click", () => { sIdx = (sIdx - 1 + slides.length) % slides.length; renderSlide(); });
+          document.getElementById("wr-next").addEventListener("click", () => { sIdx = (sIdx + 1) % slides.length; renderSlide(); });
+        };
+        renderSlide();
+      } else if (kind === "bucket") {
+        const doneCount = gameState.bucketList.filter(b => b.done).length;
+        openModal("Things I Want to Do With You in 2027", `
+          <p style="color:var(--lavender);margin-bottom:10px;">Progress: ${doneCount} / ${gameState.bucketList.length} — The best part of 2027 will be making these memories with you.</p>
+          <div style="display:flex;gap:8px;margin-bottom:12px;">
+            <input id="bk-new" placeholder="Add a custom adventure..." style="flex:1;padding:10px;border-radius:12px;background:rgba(255,255,255,0.08);border:1px solid var(--gold);" />
+            <button id="bk-add" class="btn-gold">Add</button>
+          </div>
+          <div id="bk-list" style="display:grid;gap:6px;">
+            ${gameState.bucketList.map(item => `
+              <label style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.04);">
+                <input type="checkbox" data-bk="${item.id}" ${item.done ? "checked" : ""} />
+                <span style="${item.done ? "text-decoration:line-through;opacity:0.65;" : ""}">${item.text}</span>
+              </label>
+            `).join("")}
+          </div>
+        `);
+        document.getElementById("bk-add").addEventListener("click", () => {
+          const t = document.getElementById("bk-new").value.trim();
+          if (!t) return;
+          gameState.bucketList.push({ id: Date.now(), text: t, done: false });
+          saveState(); openBonus("bucket");
+        });
+        document.querySelectorAll("[data-bk]").forEach(cb => {
+          cb.addEventListener("change", () => {
+            const id = Number(cb.dataset.bk);
+            const found = gameState.bucketList.find(b => b.id === id);
+            if (found) { found.done = cb.checked; saveState(); if (cb.checked) ParticleEngine.spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.5, 20); }
+            openBonus("bucket");
+          });
+        });
+      } else if (kind === "capsule") {
+        const cap = gameState.timeCapsule;
+        openModal("A Message for Our Future Selves", `
+          <p style="font-size:0.86rem;color:var(--lavender);margin-bottom:10px;">Opening Date: <strong>December 31, 2027</strong>. Saved locally in this browser &amp; device only.</p>
+          ${cap ? `<div class="glass-panel" style="padding:14px;margin-bottom:12px;"><strong>Sealed Capsule:</strong><p>${cap.msg}</p><small>Wish: ${cap.wish} · Goal: ${cap.goal} · Place: ${cap.place}</small></div>` : ""}
+          <div style="display:grid;gap:8px;">
+            <input id="tc-msg" placeholder="Personal message..." style="padding:10px;border-radius:10px;background:rgba(255,255,255,0.08);border:1px solid var(--gold);" />
+            <input id="tc-wish" placeholder="Wish for 2027..." style="padding:10px;border-radius:10px;background:rgba(255,255,255,0.08);border:1px solid var(--gold);" />
+            <input id="tc-goal" placeholder="Relationship goal..." style="padding:10px;border-radius:10px;background:rgba(255,255,255,0.08);border:1px solid var(--gold);" />
+            <input id="tc-place" placeholder="A place she wants to visit..." style="padding:10px;border-radius:10px;background:rgba(255,255,255,0.08);border:1px solid var(--gold);" />
+            <button id="tc-seal" class="btn-gold">Seal Our Time Capsule</button>
+          </div>
+        `);
+        document.getElementById("tc-seal").addEventListener("click", () => {
+          gameState.timeCapsule = {
+            msg: document.getElementById("tc-msg").value.trim() || "Future us",
+            wish: document.getElementById("tc-wish").value.trim() || "Joy",
+            goal: document.getElementById("tc-goal").value.trim() || "Growth",
+            place: document.getElementById("tc-place").value.trim() || "Somewhere new"
+          };
+          saveState(); AudioEngine.sfx("gift"); showToast("⏳ Time capsule sealed for Dec 31, 2027!"); openBonus("capsule");
+        });
+      } else if (kind === "countdown") {
+        const targetMs = Date.parse(GAME_CONFIG.countdownDate);
+        const renderCd = () => {
+          const diff = Math.max(0, targetMs - Date.now());
+          const d = Math.floor(diff / 86400000);
+          const h = Math.floor((diff % 86400000) / 3600000);
+          const m = Math.floor((diff % 3600000) / 60000);
+          const s = Math.floor((diff % 60000) / 1000);
+          const body = diff === 0
+            ? `<h3 style="font-family:var(--font-script);font-size:2.4rem;color:var(--gold-bright);">It's officially 2027! Happy New Year, my love.</h3>`
+            : `<div class="countdown-grid"><div class="cd-box"><div class="cd-num">${d}</div><div class="cd-lbl">Days</div></div><div class="cd-box"><div class="cd-num">${h}</div><div class="cd-lbl">Hours</div></div><div class="cd-box"><div class="cd-num">${m}</div><div class="cd-lbl">Minutes</div></div><div class="cd-box"><div class="cd-num">${s}</div><div class="cd-lbl">Seconds</div></div></div>`;
+          openModal("Countdown — Asia/Kathmandu (2027)", `<p style="color:var(--lavender);">Target: January 1, 2027, 12:00 AM Nepal Time (+05:45)</p>${body}`);
+        };
+        renderCd();
+      }
+    }
+
+    function openLoveLetter() {
+      const l = GAME_CONFIG.loveLetter;
+      openModal("Love Letter", `
+        <div class="parchment">
+          <h3>${l.greeting}</h3>
+          ${l.paragraphs.map(p => `<p>${p}</p>`).join("")}
+          <div class="sig">${l.signature}</div>
+          <div style="margin-top:16px;text-align:center;">
+            <button onclick="window.print()" class="btn-gold">Print / Save PDF</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function openGameMenu() {
+      openModal("Game Menu & Settings", `
+        <div style="display:grid;gap:8px;">
+          <button id="menu-cont" class="btn-gold">Continue Adventure</button>
+          <button id="menu-map" class="btn-ghost">World Map</button>
+          <button id="menu-letter" class="btn-ghost">Love Letter</button>
+          <button id="menu-cd" class="btn-ghost">New Year Countdown</button>
+          <hr style="border-color:rgba(255,255,255,0.12);margin:6px 0;" />
+          <label style="display:flex;justify-content:space-between;"><span>Animations</span><input type="checkbox" id="set-anim" ${gameState.animationsEnabled ? "checked" : ""} /></label>
+          <label style="display:flex;justify-content:space-between;"><span>Reduced Motion</span><input type="checkbox" id="set-rm" ${gameState.reducedMotion ? "checked" : ""} /></label>
+          <button id="menu-reset" class="btn-ghost" style="border-color:#d97777;color:#fecaca;margin-top:8px;">Reset All Progress</button>
+        </div>
+      `);
+      document.getElementById("menu-cont").addEventListener("click", () => { closeModal(); launchLevel(gameState.currentLevel); });
+      document.getElementById("menu-map").addEventListener("click", () => { closeModal(); showScreen("screen-map", "World Map"); });
+      document.getElementById("menu-letter").addEventListener("click", () => { closeModal(); openLoveLetter(); });
+      document.getElementById("menu-cd").addEventListener("click", () => { closeModal(); openBonus("countdown"); });
+      document.getElementById("set-anim").addEventListener("change", e => { gameState.animationsEnabled = e.target.checked; saveState(); });
+      document.getElementById("set-rm").addEventListener("change", e => {
+        gameState.reducedMotion = e.target.checked;
+        document.body.classList.toggle("reduced-motion", gameState.reducedMotion);
+        saveState();
+      });
+      document.getElementById("menu-reset").addEventListener("click", () => {
+        if (!confirm("Reset all saved adventure progress? This cannot be undone.")) return;
+        gameState = defaultState(); saveState(); closeModal(); showScreen("screen-welcome", "Welcome"); showToast("Progress reset.");
+      });
+    }
+
+    function renderInventory() {
+      const grid = document.getElementById("inventory-grid");
+      grid.innerHTML = GAME_CONFIG.inventoryCatalog.map(item => {
+        const unlocked = gameState.inventory.includes(item.id);
+        return `<button class="inv-item ${unlocked ? "" : "locked"}" data-inv="${item.id}"><strong>${item.name}</strong><p style="font-size:0.78rem;color:var(--lavender);margin-top:4px;">${unlocked ? item.source : "Locked"}</p></button>`;
+      }).join("");
+      grid.querySelectorAll("[data-inv]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = GAME_CONFIG.inventoryCatalog.find(i => i.id === btn.dataset.inv);
+          if (!item) return;
+          const unlocked = gameState.inventory.includes(item.id);
+          openModal(item.name, `<p style="color:var(--gold);">${item.source}</p><p style="margin-top:8px;">${unlocked ? item.desc : "Keep exploring the world map to collect this treasure."}</p>`);
+        });
+      });
+    }
+
+    function renderAchievements() {
+      const grid = document.getElementById("achievements-grid");
+      grid.innerHTML = GAME_CONFIG.achievements.map(a => {
+        const earned = gameState.achievements.includes(a.id);
+        return `<div class="inv-item ${earned ? "" : "locked"}"><div style="font-size:1.5rem;">${earned ? "🏆" : "🔒"}</div><strong>${a.name}</strong><p style="font-size:0.78rem;color:var(--lavender);margin-top:4px;">${a.desc}</p></div>`;
+      }).join("");
+    }
+
+    function renderFinale() {
+      const lines = [
+        "To more laughter.", "To more late-night conversations.", "To more adventures.",
+        "To more photographs.", "To more dreams.", "To more love.", "And to another beautiful year with you."
+      ];
+      const box = document.getElementById("finale-lines");
+      box.innerHTML = lines.map(l => `<p>${l}</p>`).join("");
+      box.querySelectorAll("p").forEach((p, idx) => later(() => p.classList.add("show"), idx * 380));
+      document.getElementById("finale-headline").textContent = GAME_CONFIG.finalMessage;
+      document.getElementById("finale-relics").innerHTML = gameState.inventory.map(id => {
+        const item = GAME_CONFIG.inventoryCatalog.find(x => x.id === id);
+        return item ? `<span class="month-pill lit">✦ ${item.name}</span>` : "";
+      }).join("");
+      ParticleEngine.spawnFireworks(4);
+    }
+
+    /* 27. Event listeners & 28. Game initialisation */
+    function bindEvents() {
+      document.getElementById("start-adventure-btn").addEventListener("click", () => {
+        const box = document.getElementById("gift-box");
+        box.classList.add("opening");
+        AudioEngine.sfx("gift");
+        ParticleEngine.spawnFireworks(2);
+        if (gameState.musicEnabled) AudioEngine.startMusic();
+        setTimeout(() => showScreen("screen-map", "World Map"), 750);
+      });
+      document.getElementById("skip-intro-btn").addEventListener("click", () => {
+        if (gameState.musicEnabled) AudioEngine.startMusic();
+        showScreen("screen-map", "World Map");
+      });
+
+      document.getElementById("hud-map-btn").addEventListener("click", () => showScreen("screen-map", "World Map"));
+      document.getElementById("hud-inv-btn").addEventListener("click", () => showScreen("screen-inventory", "Inventory"));
+      document.getElementById("hud-ach-btn").addEventListener("click", () => showScreen("screen-achievements", "Achievements"));
+      document.getElementById("hud-menu-btn").addEventListener("click", openGameMenu);
+
+      document.getElementById("music-toggle-btn").addEventListener("click", AudioEngine.toggleMusic);
+      document.getElementById("music-volume").addEventListener("input", e => { gameState.volume = Number(e.target.value); saveState(); });
+      document.getElementById("sfx-toggle-btn").addEventListener("click", e => {
+        gameState.soundEnabled = !gameState.soundEnabled;
+        e.currentTarget.textContent = gameState.soundEnabled ? "🔊" : "🔇";
+        saveState();
+      });
+
+      document.querySelectorAll("[data-go-map]").forEach(b => b.addEventListener("click", () => showScreen("screen-map", "World Map")));
+      document.querySelectorAll("[data-open-bonus]").forEach(b => b.addEventListener("click", () => openBonus(b.dataset.openBonus)));
+
+      document.getElementById("egg-moon").addEventListener("click", () => showToast(`🌙 ${GAME_CONFIG.secretMessages.moon}`));
+      document.getElementById("egg-heart").addEventListener("click", () => showToast(`💗 ${GAME_CONFIG.secretMessages.heart}`));
+
+      document.getElementById("modal-close").addEventListener("click", closeModal);
+      document.getElementById("modal-backdrop").addEventListener("click", e => { if (e.target.id === "modal-backdrop") closeModal(); });
+
+      document.getElementById("finale-fireworks-btn").addEventListener("click", () => ParticleEngine.spawnFireworks(5));
+      document.getElementById("finale-letter-btn").addEventListener("click", openLoveLetter);
+      document.getElementById("finale-ritual-btn").addEventListener("click", () => launchLevel(9));
+      document.getElementById("finale-inv-btn").addEventListener("click", () => showScreen("screen-inventory", "Inventory"));
+      document.getElementById("finale-replay-btn").addEventListener("click", () => showScreen("screen-map", "World Map"));
+
+      window.addEventListener("resize", ParticleEngine.resize);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) ParticleEngine.start();
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      document.body.classList.toggle("reduced-motion", gameState.reducedMotion);
+      document.getElementById("music-volume").value = gameState.volume;
+      document.getElementById("welcome-title").textContent = GAME_CONFIG.gameTitle;
+      document.getElementById("welcome-subtitle").textContent = `${GAME_CONFIG.subtitle} ${GAME_CONFIG.welcomeMessage}`;
+      ParticleEngine.resize();
+      ParticleEngine.start();
+      bindEvents();
+      renderMap();
+
+      const bar = document.getElementById("loader-bar");
+      bar.style.width = "100%";
+      setTimeout(() => document.getElementById("loading-screen").classList.add("hidden"), 260);
+    });
+  </script>
 </body>
 </html>
+index.html
+Displaying index.html.
