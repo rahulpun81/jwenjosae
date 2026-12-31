@@ -1,83 +1,846 @@
+
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<title>Two lights</title>
-<meta name="claude:search" content="A one-tap New Year game in which two glowing lights tied by a thread take turns anchoring each other to climb twelve month stars. It ends in a constellation and a heart of fireworks on a midnight sky. A romantic timing game.">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Two Lights — A New Year Journey</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html,body{height:100%;margin:0}
-body{background:#0B1026;color:#F5F0FF;font:400 15px/1.5 Poppins,sans-serif;text-align:center;overflow:hidden;user-select:none;-webkit-user-select:none}
-canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
-header,footer,#panel{position:fixed;left:0;right:0;padding:16px 24px;pointer-events:none}
-header{top:env(safe-area-inset-top,0px)}footer{bottom:env(safe-area-inset-bottom,0px)}
-h1,h2{font:600 2rem/1.2 'Playfair Display',serif;margin:0 0 8px;text-shadow:0 0 20px #B89AE8}
-#line{font:italic 1.3rem 'Playfair Display',serif}
-#panel{top:50%;transform:translateY(-50%)}
-button{pointer-events:auto;font:500 1rem Poppins,sans-serif;background:#E7B79A;color:#0B1026;border:0;border-radius:99px;padding:13px 28px;cursor:pointer}
-</style></head><body>
+:root {
+  --night:#0B1026;
+  --pink:#FF9FC6;
+  --gold:#FFD9A0;
+  --lavender:#B89AE8;
+  --cream:#FFF4E6;
+}
+
+* {box-sizing:border-box}
+
+html,body {
+  height:100%;
+  margin:0;
+}
+
+body {
+  background:var(--night);
+  color:#F5F0FF;
+  font:400 15px/1.5 Poppins,sans-serif;
+  text-align:center;
+  overflow:hidden;
+  user-select:none;
+  -webkit-user-select:none;
+}
+
+canvas {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  touch-action:none;
+}
+
+/* BACKGROUND COUNTDOWN */
+
+#clock-bg {
+  position:fixed;
+  z-index:1;
+  left:50%;
+  top:47%;
+  transform:translate(-50%,-50%);
+  width:100%;
+  pointer-events:none;
+  opacity:.19;
+  transition:opacity 1s;
+}
+
+.clock-title {
+  font:italic 16px 'Playfair Display',serif;
+  letter-spacing:7px;
+  color:var(--gold);
+  text-transform:uppercase;
+  margin-bottom:12px;
+}
+
+#clock-time {
+  font:600 clamp(45px,10vw,105px)/1 'Playfair Display',serif;
+  letter-spacing:3px;
+  color:#FFF0DB;
+  text-shadow:0 0 45px #E7B79A;
+  white-space:nowrap;
+}
+
+.clock-units {
+  display:flex;
+  justify-content:center;
+  gap:clamp(15px,5vw,55px);
+  margin-top:15px;
+  font-size:10px;
+  letter-spacing:3px;
+  color:#FFD9A0;
+  text-transform:uppercase;
+}
+
+.clock-year {
+  font:italic 18px 'Playfair Display',serif;
+  margin-top:15px;
+  color:#FFB8D4;
+  letter-spacing:4px;
+}
+
+/* TOP AND BOTTOM UI */
+
+header,footer,#panel {
+  position:fixed;
+  left:0;
+  right:0;
+  z-index:5;
+  padding:16px 24px;
+  pointer-events:none;
+}
+
+header {
+  top:env(safe-area-inset-top,0px);
+}
+
+footer {
+  bottom:env(safe-area-inset-bottom,0px);
+}
+
+h1,h2 {
+  font:600 2rem/1.2 'Playfair Display',serif;
+  margin:0 0 8px;
+  text-shadow:0 0 20px #B89AE8;
+}
+
+#line {
+  font:italic 1.3rem 'Playfair Display',serif;
+}
+
+#panel {
+  z-index:10;
+  top:50%;
+  transform:translateY(-50%);
+  padding:25px;
+  pointer-events:none;
+}
+
+#panel h1 {
+  font-size:clamp(38px,7vw,65px);
+}
+
+#panel p {
+  line-height:1.9;
+  color:#DCD4F1;
+}
+
+button {
+  pointer-events:auto;
+  font:500 1rem Poppins,sans-serif;
+  background:linear-gradient(120deg,#F7D2B6,#FF9FC6);
+  color:#0B1026;
+  border:0;
+  border-radius:99px;
+  padding:14px 32px;
+  cursor:pointer;
+  box-shadow:0 0 25px #FF9FC655;
+  transition:transform .3s,box-shadow .3s;
+}
+
+button:hover {
+  transform:scale(1.07);
+  box-shadow:0 0 40px #FF9FC699;
+}
+
+#hint {
+  color:#E7C9E9;
+  font-size:12px;
+  letter-spacing:1px;
+  text-shadow:0 0 12px #B89AE8;
+}
+
+/* MONTH PROGRESS */
+
+#progress {
+  position:fixed;
+  z-index:6;
+  bottom:75px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  gap:9px;
+  pointer-events:none;
+}
+
+.progress-dot {
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#FFFFFF30;
+  box-shadow:0 0 5px #FFFFFF22;
+  transition:all .5s;
+}
+
+.progress-dot.active {
+  background:var(--gold);
+  box-shadow:0 0 12px var(--gold);
+  transform:scale(1.5);
+}
+
+.progress-dot.completed {
+  background:var(--pink);
+  box-shadow:0 0 12px var(--pink);
+}
+
+/* SHOOTING STAR VISUAL */
+
+#ambient {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:2;
+  background:
+    radial-gradient(ellipse at 15% 20%,#9C67C015,transparent 40%),
+    radial-gradient(ellipse at 85% 70%,#FF8FB015,transparent 40%);
+  animation:ambient 9s ease-in-out infinite alternate;
+}
+
+@keyframes ambient {
+  from {opacity:.35}
+  to {opacity:1}
+}
+
+@media(max-width:600px) {
+  header {padding:15px}
+  h2 {font-size:1.6rem}
+  #line {font-size:1.05rem}
+  #panel {padding:18px}
+  #panel p {font-size:13px}
+  .clock-title {font-size:11px;letter-spacing:4px}
+  .clock-units {gap:16px;font-size:8px}
+  .clock-year {font-size:14px}
+  #progress {bottom:70px;gap:7px}
+}
+</style>
+</head>
+
+<body>
+
 <canvas id="c"></canvas>
-<header><h2 id="month"></h2><div id="line"></div></header>
-<div id="panel"><h1>Two lights</h1><p>The pink one and the gold one are you and me.<br>One holds still while the other circles.<br><b>Tap when the circling light touches the next star.</b></p><button id="go">Hold on to me</button></div>
-<footer id="hint"></footer>
+
+<div id="ambient"></div>
+
+<!-- LIVE NEPALI NEW YEAR COUNTDOWN -->
+<div id="clock-bg">
+  <div class="clock-title">Until the new beginning</div>
+  <div id="clock-time">00:00:00:00</div>
+  <div class="clock-units">
+    <span>DAYS</span>
+    <span>HOURS</span>
+    <span>MINUTES</span>
+    <span>SECONDS</span>
+  </div>
+  <div class="clock-year" id="clock-year">WELCOME 2027</div>
+</div>
+
+<header>
+  <h2 id="month"></h2>
+  <div id="line"></div>
+</header>
+
+<div id="panel">
+  <h1>Two lights</h1>
+  <p>
+    The pink one and the gold one are you and me.<br>
+    One holds still while the other circles.<br>
+    <b>Tap when the circling light touches the next star.</b>
+  </p>
+  <button id="go">Hold on to me</button>
+</div>
+
+<div id="progress">
+  <div class="progress-dot"></div>
+  <div class="progress-dot"></div>
+  <div class="progress-dot"></div>
+  <div class="progress-dot"></div>
+  <div class="progress-dot"></div>
+  <div class="progress-dot"></div>
+  <div class="progress-dot"></div>
+  <div class="progress-dot"></div>
+  <div class="progress-dot"></div>
+  <div class="progress-dot"></div>
+  <div class="progress-dot"></div>
+  <div class="progress-dot"></div>
+</div>
+
+<footer>
+  <div id="hint">A little journey through twelve months.</div>
+</footer>
+
 <script>
 const NAME='Kat';
-const LINES=['I’ll hold still. You go first.','Now you hold me.','Neither of us gets far alone.','Miss a step. I’m still here.','You lead. I like the view.','Halfway, and still holding.','Slow days count too.','Reach for it. I’ve got you.','Thank you for holding me.','Look how far up we are.','Almost midnight. No rush.','Every step had one of us waiting.'];
+
+const LINES=[
+'I’ll hold still. You go first.',
+'Now you hold me.',
+'Neither of us gets far alone.',
+'Miss a step. I’m still here.',
+'You lead. I like the view.',
+'Halfway, and still holding.',
+'Slow days count too.',
+'Reach for it. I’ve got you.',
+'Thank you for holding me.',
+'Look how far up we are.',
+'Almost midnight. No rush.',
+'Every step had one of us waiting.'
+];
+
 const MONTHS='January February March April May June July August September October November December'.split(' ');
-const $=id=>document.getElementById(id),cv=$('c'),x=cv.getContext('2d'),R=110,COL=['#FFD9A0','#FF9FC6'];
-let W,H,path,target,a,n,phase='start',held=false,p=0,bits=[],cam={x:0,y:0,z:1},last=0,audio;
-function size(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)}
-addEventListener('resize',size);size();
-const stars=Array.from({length:130},()=>[Math.random(),Math.random(),Math.random()*1.6+.3]);
-function reset(){path=[{x:0,y:0}];n=0;a=0;p=0;bits=[];held=false;newTarget()}
-function newTarget(){const o=path[n],t=-Math.PI/2+(Math.random()-.5)*2.2;target={x:o.x+R*Math.cos(t),y:o.y+R*Math.sin(t)}}
-function note(f,d=1.2){if(!audio)return;const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(audio.destination);o.start();o.stop(t+d)}
-function burst(o,num,heart){for(let i=0;i<num;i++){const t=Math.random()*6.283,s=heart?.16:Math.random()*2.5;
- bits.push({x:o.x,y:o.y,vx:heart?16*Math.sin(t)**3*s:Math.cos(t)*s,vy:heart?-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*s:Math.sin(t)*s,l:heart?2.4:1,c:COL[i%2]})}}
-const orbit=()=>({x:path[n].x+R*Math.cos(a),y:path[n].y+R*Math.sin(a)});
-const near=()=>Math.hypot(orbit().x-target.x,orbit().y-target.y)<36;
-function tap(){
- if(phase!=='play')return;
- if(!near()){$('hint').textContent='Not yet. I’m still holding you.';note(180,.3);return}
- const old=path[n];path.push(target);n++;a=Math.atan2(old.y-target.y,old.x-target.x);
- burst(target,30);note([262,294,330,392,440,523,587,659,784,880,988,1047][n-1]);
- $('month').textContent=MONTHS[n-1];$('line').textContent=LINES[n-1];$('hint').textContent=n+' of 12';
- if(n===12){phase='hold';$('hint').textContent='Midnight. Nobody has to go first now. Press and hold.'}else newTarget()}
-function finish(){
- phase='done';const e=path[12],s=path[11],m={x:(e.x+s.x)/2,y:(e.y+s.y)/2};
- burst(m,220,true);[523,659,784,1047].forEach((f,i)=>setTimeout(()=>note(f,2.5),i*180));
- const left=Date.parse('2027-01-01T00:00:00+05:45')-Date.now();
- $('month').textContent='Happy New Year, '+NAME;
- $('line').textContent='However 2027 turns, I’m holding on.';
- $('hint').textContent='';
- setTimeout(()=>{$('panel').style.top='auto';$('panel').style.bottom='20px';$('panel').style.transform='none';
- $('panel').innerHTML='<p>This is the shape of our year. No two are ever the same.'+(left>0?'<br>'+Math.ceil(left/60000)+' minutes until 2027 in Nepal.':'')+'</p><button id="go">Climb it again</button>';
- $('go').onclick=start;$('panel').hidden=false},3500)}
-function start(){audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume();reset();phase='play';$('panel').hidden=true;$('month').textContent='2027';$('line').textContent='Catch the first star.';$('hint').textContent=''}
+
+const $=id=>document.getElementById(id);
+const cv=$('c');
+const x=cv.getContext('2d');
+
+const R=110;
+const COL=['#FFD9A0','#FF9FC6'];
+
+let W,H,path,target,a,n,phase='start',held=false,p=0;
+let bits=[],cam={x:0,y:0,z:1},last=0,audio;
+let shooting=[];
+let celebrationYear=2027;
+
+/* NEPAL TIME COUNTDOWN */
+
+const NEPAL_OFFSET=345*60*1000;
+
+function nepalYear() {
+  const parts=new Intl.DateTimeFormat('en-US',{
+    timeZone:'Asia/Kathmandu',
+    year:'numeric'
+  }).formatToParts(new Date());
+
+  return Number(parts.find(v=>v.type==='year').value);
+}
+
+function nextNepalNewYear() {
+  const year=nepalYear();
+  let target=Date.UTC(year+1,0,1)-NEPAL_OFFSET;
+
+  if(Date.now()>=target) {
+    target=Date.UTC(year+2,0,1)-NEPAL_OFFSET;
+  }
+
+  return target;
+}
+
+function updateCountdown() {
+  const now=Date.now();
+  const target=nextNepalNewYear();
+  const difference=Math.max(0,target-now);
+
+  const days=Math.floor(difference/86400000);
+  const hours=Math.floor(difference%86400000/3600000);
+  const minutes=Math.floor(difference%3600000/60000);
+  const seconds=Math.floor(difference%60000/1000);
+
+  $('clock-time').textContent=
+    [days,hours,minutes,seconds]
+    .map(v=>String(v).padStart(2,'0')).join(':');
+
+  $('clock-year').textContent='WELCOME '+(nepalYear()+1);
+}
+
+updateCountdown();
+setInterval(updateCountdown,250);
+
+/* CANVAS */
+
+function size() {
+  const d=devicePixelRatio||1;
+  W=innerWidth;
+  H=innerHeight;
+  cv.width=W*d;
+  cv.height=H*d;
+  x.setTransform(d,0,0,d,0,0);
+}
+
+addEventListener('resize',size);
+size();
+
+/* BACKGROUND STARS */
+
+const stars=Array.from({length:180},()=>[
+  Math.random(),
+  Math.random(),
+  Math.random()*1.8+.3
+]);
+
+function reset() {
+  path=[{x:0,y:0}];
+  n=0;
+  a=0;
+  p=0;
+  bits=[];
+  held=false;
+  shooting=[];
+  newTarget();
+  updateProgress();
+}
+
+function newTarget() {
+  const o=path[n];
+  const t=-Math.PI/2+(Math.random()-.5)*2.2;
+
+  target={
+    x:o.x+R*Math.cos(t),
+    y:o.y+R*Math.sin(t)
+  };
+}
+
+function updateProgress() {
+  document.querySelectorAll('.progress-dot').forEach((dot,i)=>{
+    dot.classList.toggle('completed',i<n);
+    dot.classList.toggle('active',i===n && n<12);
+  });
+}
+
+/* SOUND */
+
+function note(f,d=1.2) {
+  if(!audio)return;
+
+  const o=audio.createOscillator();
+  const g=audio.createGain();
+  const t=audio.currentTime;
+
+  o.frequency.value=f;
+  g.gain.setValueAtTime(.12,t);
+  g.gain.exponentialRampToValueAtTime(.001,t+d);
+
+  o.connect(g).connect(audio.destination);
+  o.start();
+  o.stop(t+d);
+}
+
+/* PARTICLES */
+
+function burst(o,num,heart) {
+  for(let i=0;i<num;i++) {
+    const t=Math.random()*6.283;
+    const s=heart?.16:Math.random()*2.5;
+
+    bits.push({
+      x:o.x,
+      y:o.y,
+      vx:heart?16*Math.sin(t)**3*s:Math.cos(t)*s,
+      vy:heart?-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*s:Math.sin(t)*s,
+      l:heart?2.4:1,
+      c:COL[i%2],
+      size:Math.random()*3+1
+    });
+  }
+}
+
+/* SHOOTING STARS */
+
+function createShootingStar() {
+  shooting.push({
+    x:Math.random()*W,
+    y:Math.random()*H*.45,
+    vx:Math.random()*8+5,
+    vy:Math.random()*4+2,
+    life:1,
+    length:Math.random()*100+60
+  });
+}
+
+function drawShootingStars(dt) {
+  if(Math.random()<dt*.35)createShootingStar();
+
+  shooting=shooting.filter(s=>s.life>0);
+
+  shooting.forEach(s=>{
+    s.x+=s.vx;
+    s.y+=s.vy;
+    s.life-=dt*.65;
+
+    const gradient=x.createLinearGradient(
+      s.x,s.y,s.x-s.length,s.y-s.length*.4
+    );
+
+    gradient.addColorStop(0,'#FFF4E6');
+    gradient.addColorStop(1,'transparent');
+
+    x.strokeStyle=gradient;
+    x.lineWidth=2;
+    x.beginPath();
+    x.moveTo(s.x,s.y);
+    x.lineTo(s.x-s.length,s.y-s.length*.4);
+    x.stroke();
+  });
+}
+
+/* GAME */
+
+const orbit=()=>({
+  x:path[n].x+R*Math.cos(a),
+  y:path[n].y+R*Math.sin(a)
+});
+
+const near=()=>Math.hypot(
+  orbit().x-target.x,
+  orbit().y-target.y
+)<36;
+
+function tap() {
+  if(phase!=='play')return;
+
+  if(!near()) {
+    $('hint').textContent='Not yet. I’m still holding you.';
+    note(180,.3);
+    return;
+  }
+
+  const old=path[n];
+
+  path.push(target);
+  n++;
+
+  a=Math.atan2(old.y-target.y,old.x-target.x);
+
+  burst(target,45);
+  note([262,294,330,392,440,523,587,659,784,880,988,1047][n-1]);
+
+  $('month').textContent=MONTHS[n-1];
+  $('line').textContent=LINES[n-1];
+  $('hint').textContent=n+' of 12';
+
+  updateProgress();
+
+  if(n===12) {
+    phase='hold';
+    $('hint').textContent='Midnight. Nobody has to go first now. Press and hold.';
+  } else {
+    newTarget();
+  }
+}
+
+/* FINAL CELEBRATION */
+
+function finish() {
+  if(phase==='done')return;
+
+  phase='done';
+
+  const e=path[12];
+  const s=path[11];
+
+  const m={
+    x:(e.x+s.x)/2,
+    y:(e.y+s.y)/2
+  };
+
+  burst(m,350,true);
+
+  [523,659,784,1047].forEach((f,i)=>{
+    setTimeout(()=>note(f,2.5),i*180);
+  });
+
+  $('month').textContent='Happy New Year, '+NAME;
+  $('line').textContent='However '+celebrationYear+' turns, I’m holding on.';
+  $('hint').textContent='';
+
+  setTimeout(()=>{
+    $('panel').style.top='auto';
+    $('panel').style.bottom='20px';
+    $('panel').style.transform='none';
+
+    $('panel').innerHTML=`
+      <h1>Two lights. One sky.</h1>
+      <p>
+        This is the shape of our year.<br>
+        No two moments are ever the same.<br>
+        But I hope we keep finding our way to each other.
+      </p>
+      <button id="go">Climb it again</button>
+    `;
+
+    $('go').onclick=start;
+    $('panel').hidden=false;
+  },3500);
+}
+
+/* START */
+
+function start() {
+  audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+  audio.resume();
+
+  celebrationYear=nepalYear()+1;
+
+  reset();
+  phase='play';
+
+  $('panel').hidden=true;
+  $('month').textContent=celebrationYear;
+  $('line').textContent='Catch the first star.';
+  $('hint').textContent='One light at a time.';
+}
+
 $('go').onclick=start;
-const down=()=>{held=true;tap()},up=()=>held=false;
-cv.addEventListener('pointerdown',down);addEventListener('pointerup',up);addEventListener('pointercancel',up);
+
+/* CONTROLS */
+
+const down=()=>{
+  held=true;
+  tap();
+};
+
+const up=()=>held=false;
+
+cv.addEventListener('pointerdown',down);
+addEventListener('pointerup',up);
+addEventListener('pointercancel',up);
+
 cv.addEventListener('contextmenu',e=>e.preventDefault());
-addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat){e.preventDefault();down()}});addEventListener('keyup',up);
-function dot(o,r,c,glow=25){x.shadowColor=c;x.shadowBlur=glow;x.fillStyle=c;x.beginPath();x.arc(o.x,o.y,r,0,6.283);x.fill();x.shadowBlur=0}
-function line(pts,c,w){x.strokeStyle=c;x.lineWidth=w;x.beginPath();pts.forEach((q,i)=>i?x.lineTo(q.x,q.y):x.moveTo(q.x,q.y));x.stroke()}
-function frame(t){
- const dt=Math.min((t-last)/1000,.04);last=t;
- const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0B1026');g.addColorStop(1,n>8?'#792D50':'#291742');x.fillStyle=g;x.fillRect(0,0,W,H);
- x.fillStyle='#FFF4E6';stars.forEach(([u,v,r],i)=>{x.globalAlpha=.35+.35*Math.sin(t/700+i);x.fillRect(u*W,((v*H-cam.y*.15)%H+H)%H,r,r)});x.globalAlpha=1;
- let goal={x:path[n].x,y:path[n].y-40,z:1};
- if(phase==='done'){const xs=path.map(q=>q.x),ys=path.map(q=>q.y),l=Math.min(...xs),r=Math.max(...xs),u=Math.min(...ys),b=Math.max(...ys);goal={x:(l+r)/2,y:(u+b)/2,z:Math.min(1,W*.8/(r-l+60),H*.5/(b-u+60))}}
- for(const k in goal)cam[k]+=(goal[k]-cam[k])*Math.min(1,dt*3);
- x.save();x.translate(W/2,H/2);x.scale(cam.z,cam.z);x.translate(-cam.x,-cam.y);
- line(path,'#E7B79A99',2);path.forEach(q=>dot(q,4,'#FFF4E6',12));
- if(phase==='play'){a+=dt*(1.9+n*.11);const o=orbit();dot(target,near()?15:9+Math.sin(t/200)*2,'#FFF4E6',near()?45:20);
-  line([path[n],o],'#B89AE8',1.5);dot(path[n],11,COL[n%2]);dot(o,11,COL[(n+1)%2])}
- if(phase==='hold'){p=Math.max(0,Math.min(1,p+(held?dt/3:-dt/2)));a+=dt*(2+p*9);
-  const e=path[12],s=path[11],m={x:(e.x+s.x)/2,y:(e.y+s.y)/2},r=R/2*(1-p),
-  u={x:m.x+r*Math.cos(a),y:m.y+r*Math.sin(a)},v={x:m.x-r*Math.cos(a),y:m.y-r*Math.sin(a)};
-  line([u,v],'#FF9FC6',1.5+p*5);dot(u,11+p*8,COL[0],25+p*40);dot(v,11+p*8,COL[1],25+p*40);if(p>=1)finish()}
- if(phase==='done'&&Math.random()<dt*2)burst({x:cam.x+(Math.random()-.5)*W/cam.z,y:cam.y+(Math.random()-.5)*H/cam.z/2},45);
- bits=bits.filter(b=>b.l>0);bits.forEach(b=>{b.x+=b.vx;b.y+=b.vy;b.vx*=.98;b.vy*=.98;b.l-=dt*.7;x.globalAlpha=Math.max(0,Math.min(1,b.l));x.fillStyle=b.c;x.fillRect(b.x,b.y,3,3)});x.globalAlpha=1;
- x.restore();requestAnimationFrame(frame)}
-reset();requestAnimationFrame(frame);
-</script></body></html>
+
+addEventListener('keydown',e=>{
+  if(e.code==='Space'&&!e.repeat) {
+    e.preventDefault();
+    down();
+  }
+});
+
+addEventListener('keyup',up);
+
+/* DRAWING HELPERS */
+
+function dot(o,r,c,glow=25) {
+  x.shadowColor=c;
+  x.shadowBlur=glow;
+  x.fillStyle=c;
+  x.beginPath();
+  x.arc(o.x,o.y,r,0,6.283);
+  x.fill();
+  x.shadowBlur=0;
+}
+
+function line(pts,c,w) {
+  x.strokeStyle=c;
+  x.lineWidth=w;
+  x.beginPath();
+
+  pts.forEach((q,i)=>
+    i?x.lineTo(q.x,q.y):x.moveTo(q.x,q.y)
+  );
+
+  x.stroke();
+}
+
+/* MAIN ANIMATION */
+
+function frame(t) {
+  const dt=Math.min((t-last)/1000,.04);
+  last=t;
+
+  /* SKY GRADIENT */
+
+  const g=x.createLinearGradient(0,0,0,H);
+
+  g.addColorStop(0,'#0B1026');
+  g.addColorStop(.55,'#19132F');
+  g.addColorStop(1,n>8?'#792D50':'#291742');
+
+  x.fillStyle=g;
+  x.fillRect(0,0,W,H);
+
+  /* AURORA */
+
+  x.save();
+  x.globalAlpha=.10;
+
+  for(let i=0;i<3;i++) {
+    const aurora=x.createRadialGradient(
+      W*(.2+i*.3)+Math.sin(t/2500+i)*80,
+      H*.15,5,
+      W*(.2+i*.3),
+      H*.15,
+      W*.55
+    );
+
+    aurora.addColorStop(0,i===1?'#FF9FC6':'#B89AE8');
+    aurora.addColorStop(1,'transparent');
+
+    x.fillStyle=aurora;
+    x.fillRect(0,0,W,H);
+  }
+
+  x.restore();
+
+  /* TWINKLING STARS */
+
+  x.fillStyle='#FFF4E6';
+
+  stars.forEach(([u,v,r],i)=>{
+    x.globalAlpha=.25+.55*Math.sin(t/700+i);
+    x.beginPath();
+    x.arc(u*W,v*H,r,0,6.283);
+    x.fill();
+  });
+
+  x.globalAlpha=1;
+
+  drawShootingStars(dt);
+
+  /* CAMERA */
+
+  let goal={
+    x:path[n].x,
+    y:path[n].y-40,
+    z:1
+  };
+
+  if(phase==='done') {
+    const xs=path.map(q=>q.x);
+    const ys=path.map(q=>q.y);
+
+    const l=Math.min(...xs);
+    const r=Math.max(...xs);
+    const u=Math.min(...ys);
+    const b=Math.max(...ys);
+
+    goal={
+      x:(l+r)/2,
+      y:(u+b)/2,
+      z:Math.min(1,W*.8/(r-l+60),H*.5/(b-u+60))
+    };
+  }
+
+  for(const k in goal) {
+    cam[k]+=(goal[k]-cam[k])*Math.min(1,dt*3);
+  }
+
+  x.save();
+
+  x.translate(W/2,H/2);
+  x.scale(cam.z,cam.z);
+  x.translate(-cam.x,-cam.y);
+
+  /* CONSTELLATION PATH */
+
+  line(path,'#E7B79A99',2);
+
+  path.forEach((q,i)=>{
+    dot(q,5,i===path.length-1?'#FFD9A0':'#FFF4E6',15);
+  });
+
+  /* GAMEPLAY */
+
+  if(phase==='play') {
+    a+=dt*(1.9+n*.11);
+
+    const o=orbit();
+
+    dot(
+      target,
+      near()?15:9+Math.sin(t/200)*2,
+      '#FFF4E6',
+      near()?50:20
+    );
+
+    line([path[n],o],'#B89AE8',1.5);
+
+    dot(path[n],11,COL[n%2],30);
+    dot(o,11,COL[(n+1)%2],35);
+
+    /* EXTRA ORBIT RING */
+
+    x.strokeStyle='#FFFFFF30';
+    x.lineWidth=1;
+    x.beginPath();
+    x.arc(path[n].x,path[n].y,R,0,6.283);
+    x.stroke();
+  }
+
+  /* FINAL HOLDING ANIMATION */
+
+  if(phase==='hold') {
+    p=Math.max(0,Math.min(1,p+(held?dt/3:-dt/2)));
+
+    a+=dt*(2+p*9);
+
+    const e=path[12];
+    const s=path[11];
+
+    const m={
+      x:(e.x+s.x)/2,
+      y:(e.y+s.y)/2
+    };
+
+    const r=R/2*(1-p);
+
+    const u={
+      x:m.x+r*Math.cos(a),
+      y:m.y+r*Math.sin(a)
+    };
+
+    const v={
+      x:m.x-r*Math.cos(a),
+      y:m.y-r*Math.sin(a)
+    };
+
+    line([u,v],'#FF9FC6',1.5+p*5);
+
+    dot(u,11+p*8,COL[0],25+p*40);
+    dot(v,11+p*8,COL[1],25+p*40);
+
+    if(p>=1)finish();
+  }
+
+  /* FIREWORKS */
+
+  if(phase==='done'&&Math.random()<dt*3) {
+    burst({
+      x:cam.x+(Math.random()-.5)*W/cam.z,
+      y:cam.y+(Math.random()-.5)*H/cam.z/2
+    },55);
+  }
+
+  /* PARTICLE PHYSICS */
+
+  bits=bits.filter(b=>b.l>0);
+
+  bits.forEach(b=>{
+    b.x+=b.vx;
+    b.y+=b.vy;
+
+    b.vx*=.98;
+    b.vy*=.98;
+
+    b.l-=dt*.7;
+
+    x.globalAlpha=Math.max(0,Math.min(1,b.l));
+    x.fillStyle=b.c;
+
+    x.shadowColor=b.c;
+    x.shadowBlur=8;
+
+    x.fillRect(b.x,b.y,b.size,b.size);
+  });
+
+  x.globalAlpha=1;
+  x.shadowBlur=0;
+
+  x.restore();
+
+  requestAnimationFrame(frame);
+}
+
+reset();
+requestAnimationFrame(frame);
+
+</script>
+</body>
+</html>
